@@ -1,0 +1,228 @@
+{
+  "id": "linux-bench",
+  "title": "Linux服务器性能网络测试脚本合集转载",
+  "description": "来自 tyooe.com 的 Linux 服务器性能/网络测试脚本合集(转载)",
+  "published": "2025-12-23T00:00:00.000Z",
+  "url": "https://kirito597.github.io/posts/linux-bench/",
+  "jsonUrl": "https://kirito597.github.io/wiki/articles/linux-bench.json",
+  "markdownUrl": "https://kirito597.github.io/wiki/articles/linux-bench.md",
+  "category": "资源推荐",
+  "tags": [
+    "分享"
+  ],
+  "headings": [
+    "1. 来自 tyooe.com 的 Linux 服务器性能/网络测试脚本合集(转载)",
+    "2.1 YABS (Yet Another Bench Script)",
+    "2.2 VPS 融合怪服务器测评脚本",
+    "go版本",
+    "2.3 LemonBench",
+    "2.4 Benchy",
+    "2.5 Bench.Monster",
+    "2.6 Bench.sh",
+    "2.7 Superbench.sh",
+    "3.1 Unixbench.sh",
+    "3.2 i-abc / GB5",
+    "3.3 memoryCheck",
+    "3.4 硬盘性能/通电时间检测（独立服务器）",
+    "4.1.1 network-speed.xyz",
+    "4.1.2 i-abc / Speedtest",
+    "4.1.3 HyperSpeed",
+    "4.2.1 三网回程路由测试",
+    "4.2.2 mtr_trace",
+    "4.2.3 AutoTrace",
+    "4.2.4 BestTrace 回程测试",
+    "5.1 RegionRestrictionCheck",
+    "5.2 MediaUnlockTest",
+    "5.3 NETFLIX-VERIFY",
+    "5.4 TikTokCheck",
+    "5.5 OpenAI-Checker",
+    "6. 注意事项"
+  ],
+  "excerpt": "来自 tyooe.com 的 Linux 服务器性能/网络测试脚本合集(转载)",
+  "characterCount": 3143,
+  "content": "## 1. 来自 tyooe.com 的 Linux 服务器性能/网络测试脚本合集(转载)\n> 互联网创作，仅供个人使用，如有侵权，请联系删除\n**来源**：[https://tyooe.com/linux-benchmark-scripts](https://tyooe.com/linux-benchmark-scripts)\n\n**用途**：适用于新购 Linux 服务器后，快速评估硬件性能、网络连通性、流媒体解锁状态等，包含综合测试、专项性能测试、网络测试、解锁检测四大类脚本，可直接复制命令执行。\n\n## 2. 综合测试脚本\n### 2.1 YABS (Yet Another Bench Script)\n服务器行业常用综合测试脚本，自动执行磁盘（fio）、网络（iperf3）、CPU/内存（Geekbench）基准测试。\n\n使用（任意一条命令，复制即可执行）：\n```bash\ncurl -sL yabs.sh | bash\n```\n```bash\nwget -qO- yabs.sh | bash\n```\n地址：https://github.com/masonr/yet-another-bench-script\n\n### 2.2 VPS 融合怪服务器测评脚本\n聚合多款脚本的 all-in-one 工具，含 IP 质量、流媒体解锁、大陆网络路由测试，无 Geekbench 测试。\n\n使用（任意一条命令，复制即可执行）：\n```bash\ncurl -L https://github.com/spiritLHLS/ecs/raw/main/ecs.sh -o ecs.sh && chmod +x ecs.sh && bash ecs.sh\n```\n```bash\nbash <(wget -qO- bash.spiritlhl.net/ecs)\n```\n#### go版本\n一键命令将默认不安装依赖，默认不更新包管理器，默认非互动模式\n- 国际用户无加速：\n```\nexport noninteractive=true && curl -L https://raw.githubusercontent.com/oneclickvirt/ecs/master/goecs.sh -o goecs.sh && chmod +x goecs.sh && ./goecs.sh install && goecs\n```\n- 国际/国内使用 CDN 加速：\n```\nexport noninteractive=true && curl -L https://cdn.spiritlhl.net/https://raw.githubusercontent.com/oneclickvirt/ecs/master/goecs.sh -o goecs.sh && chmod +x goecs.sh && ./goecs.sh install && goecs\n```\n- 国内用户使用 CNB 加速：\n```\nexport noninteractive=true && curl -L https://cnb.cool/oneclickvirt/ecs/-/git/raw/main/goecs.sh -o goecs.sh && chmod +x goecs.sh && ./goecs.sh install && goecs\n```\n地址：https://github.com/spiritLHLS/ecs\ngo版本\nhttps://github.com/oneclickvirt/ecs\n\n### 2.3 LemonBench\n快速评估服务器综合性能，提供硬件配置信息的专用工具。\n\n使用（任意一条命令，复制即可执行）：\n```bash\nwget -qO- https://raw.githubusercontent.com/LemonBench/LemonBench/main/LemonBench.sh | bash -s -- --fast\n```\n```bash\ncurl -fsL https://raw.githubusercontent.com/LemonBench/LemonBench/main/LemonBench.sh | bash -s -- --fast\n```\n地址：https://github.com/LemonBench/LemonBench\n\n### 2.4 Benchy\nYABS 克隆修改版，输出结果更精简。\n\n使用（任意一条命令，复制即可执行）：\n```bash\nwget -qO- benchy.pw | sh\n```\n```bash\ncurl -Ls benchy.pw | sh\n```\n地址：https://github.com/L1so/benchy\n\n### 2.5 Bench.Monster\n包含系统信息查询、I/O 测试、全球节点速度测试的 VPS/服务器测速工具。\n\n使用（复制即可执行）：\n```bash\ncurl -sL bench.monster | bash\n```\n地址：https://bench.monster/\n\n### 2.6 Bench.sh\n秋水逸冰开源，自动测试 I/O 性能和上传下载速度。\n\n使用（任意一条命令，复制即可执行）：\n```bash\nwget -qO- bench.sh | bash\n```\n```bash\ncurl -Lso- bench.sh | bash\n```\n地址：https://github.com/teddysun/across\n\n### 2.7 Superbench.sh\n基于 oooldking 脚本修改，新增 Geekbench、流媒体及大陆三网回程路由测试。\n\n使用（复制即可执行）：\n```bash\nbash <(wget -qO- https://down.vpsaff.net/linux/speedtest/superbench.sh)\n```\n地址：https://www.idcoffer.com/archives/4764\n\n## 3. 性能测试\n### 3.1 Unixbench.sh\n秋水逸冰开源，类 Unix 系统性能测试工具，涵盖系统调用、读写、进程、运算等多项基准测试，运行 10-30 分钟，分数越高性能越好。\n\n使用（分步复制执行）：\n```bash\nwget --no-check-certificate https://github.com/teddysun/across/raw/master/unixbench.sh\n```\n```bash\nchmod +x unixbench.sh\n```\n```bash\n./unixbench.sh\n```\n地址：https://github.com/teddysun/across\n\n### 3.2 i-abc / GB5\n专用于服务器的 Geekbench 5 测试工具，专注 CPU 单核/多核性能评分。\n\n使用（任意一条命令，复制即可执行）：\n```bash\nbash <(curl -sL bash.icu/gb5)\n```\n```bash\nbash <(wget -qO- https://raw.githubusercontent.com/i-abc/GB5/main/gb5-test.sh)\n```\n地址：https://github.com/i-abc/gb5\n\n### 3.3 memoryCheck\n一键检测 VPS 内存是否超售（含 Swap、气球驱动、KSM 内存合并），支持一键关闭冗余选项提升性能。\n\n使用（任意一条命令，复制即可执行）：\n```bash\ncurl https://raw.githubusercontent.com/uselibrary/memoryCheck/main/memoryCheck.sh | bash\n```\n```bash\nwget --no-check-certificate -O memoryCheck.sh https://raw.githubusercontent.com/uselibrary/memoryCheck/main/memoryCheck.sh && chmod +x memoryCheck.sh && bash memoryCheck.sh\n```\n关闭气球驱动（测试后执行）：\n```bash\nrmmod virtio_balloon\n```\n地址：https://github.com/uselibrary/memoryCheck\n\n### 3.4 硬盘性能/通电时间检测（独立服务器）\n独立服务器专用，测试硬盘信息、性能及通电时间；VPS 仅显示基本信息。\n\n使用（任意一条命令，复制即可执行）：\n```bash\nbash <(wget -qO- git.io/ceshi)\n```\n```bash\nbash <(curl -Ls git.io/ceshi)\n```\n```bash\nbash -c \"$(wget -qO- https://github.com/Aniverse/A/raw/i/a)\"\n```\n```bash\nwget -q https://github.com/Aniverse/A/raw/i/a && bash a\n```\n地址：https://github.com/Aniverse/A\n\n## 4. 网络测试\n### 4.1 网速测试\n#### 4.1.1 network-speed.xyz\n基于 Ookla speedtest.net 服务，支持全球/区域测速，展示网速、延迟、数据包丢失，完整测试耗流量较大（约 90G），限流量服务器建议选区域测试。\n\n使用（任意一条命令，复制即可执行）：\n```bash\ncurl -sL network-speed.xyz | bash\n```\n```bash\nwget -qO- network-speed.xyz | bash\n```\n地址：https://network-speed.xyz/\n\n#### 4.1.2 i-abc / Speedtest\n多功能自更新测速脚本，支持大陆三网+教育网 IPv4 多线程测速。\n\n使用（任意一条命令，复制即可执行）：\n```bash\nbash <(curl -sL bash.icu/speedtest)\n```\n```bash\nbash <(curl -sL https://raw.githubusercontent.com/i-abc/Speedtest/main/speedtest.sh)\n```\n地址：https://github.com/i-abc/speedtest\n\n#### 4.1.3 HyperSpeed\n专注中国大陆电信、联通、移动节点的测速工具。\n\n使用（复制即可执行）：\n```bash\nbash <(wget -qO- https://bench.im/hyperspeed)\n```\n地址：https://github.com/veoco/bim-core/tree/main\n\n### 4.2 路由测试\n#### 4.2.1 三网回程路由测试\n测试中国大陆电信、联通、移动回程路由状态。\n\n使用（复制即可执行）：\n```bash\ncurl https://raw.githubusercontent.com/zhanghanyun/backtrace/main/install.sh -sSf | sh\n```\n地址：https://github.com/zhanghanyun/backtrace\n\n#### 4.2.2 mtr_trace\n检测 VPS 回程国内三网路由的专用脚本。\n\n使用（复制即可执行）：\n```bash\ncurl https://raw.githubusercontent.com/zhucaidan/mtr_trace/main/mtr_trace.sh | bash\n```\n地址：https://github.com/zhucaidan/mtr_trace\n\n#### 4.2.3 AutoTrace\n测试本机网络信息、IPv4/IPv6 三网回程 TCP 路由，支持自定义 IP 路由测试。\n\n使用（分步复制执行）：\n```bash\nwget -N --no-check-certificate https://raw.githubusercontent.com/Chennhaoo/Shell_Bash/master/AutoTrace.sh\n```\n```bash\nchmod +x AutoTrace.sh\n```\n```bash\nbash AutoTrace.sh\n```\n地址：https://github.com/Chennhaoo/Shell_Bash\n\n#### 4.2.4 BestTrace 回程测试\n输出 BestTrace 原生回程路由结果，支持多地电信/联通节点测试。\n\n使用（复制即可执行）：\n```bash\nwget -qO- git.io/besttrace | bash\n```\n地址：https://github.com/zq/shell\n\n## 5. 流媒体服务/应用解锁测试\n### 5.1 RegionRestrictionCheck\n测试各类流媒体平台（Netflix、Disney+ 等）及游戏的区域限制解锁情况。\n\n使用（复制即可执行）：\n```bash\nbash <(curl -L -s check.unlock.media)\n```\n地址：https://github.com/lmc999/RegionRestrictionCheck\n\n### 5.2 MediaUnlockTest\n更快的流媒体检测工具，支持按区域分类检测（跨国/港台/日本等平台）。\n\n使用（复制即可执行）：\n```bash\nbash <(curl -Ls unlock.moe)\n```\n地址：https://github.com/nkeonkeo/MediaUnlockTest\n\n### 5.3 NETFLIX-VERIFY\n专门检测 IPv4/IPv6 网络对 Netflix 的解锁情况（区分自制剧/非自制剧）。\n\n使用（分步复制执行）：\n```bash\nwget -O nf https://github.com/sjlleo/netflix-verify/releases/download/2.01/nf_2.01_linux_amd64\n```\n```bash\nchmod +x nf\n```\n```bash\nclear && ./nf\n```\n地址：https://github.com/sjlleo/netflix-verify\n\n### 5.4 TikTokCheck\n检测服务器 IP 对应的 TikTok 区域解锁状态。\n\n使用（复制即可执行）：\n```bash\nbash <(curl -s https://raw.githubusercontent.com/lmc999/TikTokCheck/main/tiktok.sh)\n```\n地址：https://github.com/lmc999/TikTokCheck\n\n### 5.5 OpenAI-Checker\n检测服务器 IP 是否支持访问 ChatGPT（区分 IPv4/IPv6）。\n\n使用（复制即可执行）：\n```bash\nbash <(curl -Ls https://cdn.jsdelivr.net/gh/missuo/OpenAI-Checker/openai.sh)\n```\n地址：https://github.com/missuo/OpenAI-Checker\n\n## 6. 注意事项\n1. 进行 Geekbench 测试需服务器至少 1G 可用内存，内存不足请先开启 SWAP；\n2. Geekbench 测试约耗时 10 分钟，Unixbench 耗时更长（10-30 分钟）；\n3. 部分脚本会输出服务器 IP，复制/截屏分享时请模糊化处理。",
+  "sections": [
+    {
+      "level": 2,
+      "heading": "1. 来自 tyooe.com 的 Linux 服务器性能/网络测试脚本合集(转载)",
+      "content": "> 互联网创作，仅供个人使用，如有侵权，请联系删除\n**来源**：[https://tyooe.com/linux-benchmark-scripts](https://tyooe.com/linux-benchmark-scripts)\n\n**用途**：适用于新购 Linux 服务器后，快速评估硬件性能、网络连通性、流媒体解锁状态等，包含综合测试、专项性能测试、网络测试、解锁检测四大类脚本，可直接复制命令执行。",
+      "excerpt": "互联网创作，仅供个人使用，如有侵权，请联系删除 来源：https://tyooe.com/linux-benchmark-scripts 用途：适用于新购 Linux 服务器后，快速评估硬件性能、网络连通性、流媒体解锁状态等，包含综合测试、专项性能测试、网络测试、解锁检测四大类脚本，可直接复制命令执行。",
+      "id": "1-来自-tyooecom-的-linux-服务器性能网络测试脚本合集转载"
+    },
+    {
+      "level": 3,
+      "heading": "2.1 YABS (Yet Another Bench Script)",
+      "content": "服务器行业常用综合测试脚本，自动执行磁盘（fio）、网络（iperf3）、CPU/内存（Geekbench）基准测试。\n\n使用（任意一条命令，复制即可执行）：\n```bash\ncurl -sL yabs.sh | bash\n```\n```bash\nwget -qO- yabs.sh | bash\n```\n地址：https://github.com/masonr/yet-another-bench-script",
+      "excerpt": "服务器行业常用综合测试脚本，自动执行磁盘（fio）、网络（iperf3）、CPU/内存（Geekbench）基准测试。 使用（任意一条命令，复制即可执行）： 地址：https://github.com/masonr/yet-another-bench-script",
+      "id": "21-yabs-yet-another-bench-script"
+    },
+    {
+      "level": 3,
+      "heading": "2.2 VPS 融合怪服务器测评脚本",
+      "content": "聚合多款脚本的 all-in-one 工具，含 IP 质量、流媒体解锁、大陆网络路由测试，无 Geekbench 测试。\n\n使用（任意一条命令，复制即可执行）：\n```bash\ncurl -L https://github.com/spiritLHLS/ecs/raw/main/ecs.sh -o ecs.sh && chmod +x ecs.sh && bash ecs.sh\n```\n```bash\nbash <(wget -qO- bash.spiritlhl.net/ecs)\n```",
+      "excerpt": "聚合多款脚本的 all-in-one 工具，含 IP 质量、流媒体解锁、大陆网络路由测试，无 Geekbench 测试。 使用（任意一条命令，复制即可执行）：",
+      "id": "22-vps-融合怪服务器测评脚本"
+    },
+    {
+      "level": 4,
+      "heading": "go版本",
+      "content": "一键命令将默认不安装依赖，默认不更新包管理器，默认非互动模式\n- 国际用户无加速：\n```\nexport noninteractive=true && curl -L https://raw.githubusercontent.com/oneclickvirt/ecs/master/goecs.sh -o goecs.sh && chmod +x goecs.sh && ./goecs.sh install && goecs\n```\n- 国际/国内使用 CDN 加速：\n```\nexport noninteractive=true && curl -L https://cdn.spiritlhl.net/https://raw.githubusercontent.com/oneclickvirt/ecs/master/goecs.sh -o goecs.sh && chmod +x goecs.sh && ./goecs.sh install && goecs\n```\n- 国内用户使用 CNB 加速：\n```\nexport noninteractive=true && curl -L https://cnb.cool/oneclickvirt/ecs/-/git/raw/main/goecs.sh -o goecs.sh && chmod +x goecs.sh && ./goecs.sh install && goecs\n```\n地址：https://github.com/spiritLHLS/ecs\ngo版本\nhttps://github.com/oneclickvirt/ecs",
+      "excerpt": "一键命令将默认不安装依赖，默认不更新包管理器，默认非互动模式 国际用户无加速： 国际/国内使用 CDN 加速： 国内用户使用 CNB 加速： 地址：https://github.com/spiritLHLS/ecs go版本 https://github.com/oneclickvirt/ecs",
+      "id": "go版本"
+    },
+    {
+      "level": 3,
+      "heading": "2.3 LemonBench",
+      "content": "快速评估服务器综合性能，提供硬件配置信息的专用工具。\n\n使用（任意一条命令，复制即可执行）：\n```bash\nwget -qO- https://raw.githubusercontent.com/LemonBench/LemonBench/main/LemonBench.sh | bash -s -- --fast\n```\n```bash\ncurl -fsL https://raw.githubusercontent.com/LemonBench/LemonBench/main/LemonBench.sh | bash -s -- --fast\n```\n地址：https://github.com/LemonBench/LemonBench",
+      "excerpt": "快速评估服务器综合性能，提供硬件配置信息的专用工具。 使用（任意一条命令，复制即可执行）： 地址：https://github.com/LemonBench/LemonBench",
+      "id": "23-lemonbench"
+    },
+    {
+      "level": 3,
+      "heading": "2.4 Benchy",
+      "content": "YABS 克隆修改版，输出结果更精简。\n\n使用（任意一条命令，复制即可执行）：\n```bash\nwget -qO- benchy.pw | sh\n```\n```bash\ncurl -Ls benchy.pw | sh\n```\n地址：https://github.com/L1so/benchy",
+      "excerpt": "YABS 克隆修改版，输出结果更精简。 使用（任意一条命令，复制即可执行）： 地址：https://github.com/L1so/benchy",
+      "id": "24-benchy"
+    },
+    {
+      "level": 3,
+      "heading": "2.5 Bench.Monster",
+      "content": "包含系统信息查询、I/O 测试、全球节点速度测试的 VPS/服务器测速工具。\n\n使用（复制即可执行）：\n```bash\ncurl -sL bench.monster | bash\n```\n地址：https://bench.monster/",
+      "excerpt": "包含系统信息查询、I/O 测试、全球节点速度测试的 VPS/服务器测速工具。 使用（复制即可执行）： 地址：https://bench.monster/",
+      "id": "25-benchmonster"
+    },
+    {
+      "level": 3,
+      "heading": "2.6 Bench.sh",
+      "content": "秋水逸冰开源，自动测试 I/O 性能和上传下载速度。\n\n使用（任意一条命令，复制即可执行）：\n```bash\nwget -qO- bench.sh | bash\n```\n```bash\ncurl -Lso- bench.sh | bash\n```\n地址：https://github.com/teddysun/across",
+      "excerpt": "秋水逸冰开源，自动测试 I/O 性能和上传下载速度。 使用（任意一条命令，复制即可执行）： 地址：https://github.com/teddysun/across",
+      "id": "26-benchsh"
+    },
+    {
+      "level": 3,
+      "heading": "2.7 Superbench.sh",
+      "content": "基于 oooldking 脚本修改，新增 Geekbench、流媒体及大陆三网回程路由测试。\n\n使用（复制即可执行）：\n```bash\nbash <(wget -qO- https://down.vpsaff.net/linux/speedtest/superbench.sh)\n```\n地址：https://www.idcoffer.com/archives/4764",
+      "excerpt": "基于 oooldking 脚本修改，新增 Geekbench、流媒体及大陆三网回程路由测试。 使用（复制即可执行）： 地址：https://www.idcoffer.com/archives/4764",
+      "id": "27-superbenchsh"
+    },
+    {
+      "level": 3,
+      "heading": "3.1 Unixbench.sh",
+      "content": "秋水逸冰开源，类 Unix 系统性能测试工具，涵盖系统调用、读写、进程、运算等多项基准测试，运行 10-30 分钟，分数越高性能越好。\n\n使用（分步复制执行）：\n```bash\nwget --no-check-certificate https://github.com/teddysun/across/raw/master/unixbench.sh\n```\n```bash\nchmod +x unixbench.sh\n```\n```bash\n./unixbench.sh\n```\n地址：https://github.com/teddysun/across",
+      "excerpt": "秋水逸冰开源，类 Unix 系统性能测试工具，涵盖系统调用、读写、进程、运算等多项基准测试，运行 10-30 分钟，分数越高性能越好。 使用（分步复制执行）： 地址：https://github.com/teddysun/across",
+      "id": "31-unixbenchsh"
+    },
+    {
+      "level": 3,
+      "heading": "3.2 i-abc / GB5",
+      "content": "专用于服务器的 Geekbench 5 测试工具，专注 CPU 单核/多核性能评分。\n\n使用（任意一条命令，复制即可执行）：\n```bash\nbash <(curl -sL bash.icu/gb5)\n```\n```bash\nbash <(wget -qO- https://raw.githubusercontent.com/i-abc/GB5/main/gb5-test.sh)\n```\n地址：https://github.com/i-abc/gb5",
+      "excerpt": "专用于服务器的 Geekbench 5 测试工具，专注 CPU 单核/多核性能评分。 使用（任意一条命令，复制即可执行）： 地址：https://github.com/i-abc/gb5",
+      "id": "32-i-abc--gb5"
+    },
+    {
+      "level": 3,
+      "heading": "3.3 memoryCheck",
+      "content": "一键检测 VPS 内存是否超售（含 Swap、气球驱动、KSM 内存合并），支持一键关闭冗余选项提升性能。\n\n使用（任意一条命令，复制即可执行）：\n```bash\ncurl https://raw.githubusercontent.com/uselibrary/memoryCheck/main/memoryCheck.sh | bash\n```\n```bash\nwget --no-check-certificate -O memoryCheck.sh https://raw.githubusercontent.com/uselibrary/memoryCheck/main/memoryCheck.sh && chmod +x memoryCheck.sh && bash memoryCheck.sh\n```\n关闭气球驱动（测试后执行）：\n```bash\nrmmod virtio_balloon\n```\n地址：https://github.com/uselibrary/memoryCheck",
+      "excerpt": "一键检测 VPS 内存是否超售（含 Swap、气球驱动、KSM 内存合并），支持一键关闭冗余选项提升性能。 使用（任意一条命令，复制即可执行）： 关闭气球驱动（测试后执行）： 地址：https://github.com/uselibrary/memoryCheck",
+      "id": "33-memorycheck"
+    },
+    {
+      "level": 3,
+      "heading": "3.4 硬盘性能/通电时间检测（独立服务器）",
+      "content": "独立服务器专用，测试硬盘信息、性能及通电时间；VPS 仅显示基本信息。\n\n使用（任意一条命令，复制即可执行）：\n```bash\nbash <(wget -qO- git.io/ceshi)\n```\n```bash\nbash <(curl -Ls git.io/ceshi)\n```\n```bash\nbash -c \"$(wget -qO- https://github.com/Aniverse/A/raw/i/a)\"\n```\n```bash\nwget -q https://github.com/Aniverse/A/raw/i/a && bash a\n```\n地址：https://github.com/Aniverse/A",
+      "excerpt": "独立服务器专用，测试硬盘信息、性能及通电时间；VPS 仅显示基本信息。 使用（任意一条命令，复制即可执行）： 地址：https://github.com/Aniverse/A",
+      "id": "34-硬盘性能通电时间检测独立服务器"
+    },
+    {
+      "level": 4,
+      "heading": "4.1.1 network-speed.xyz",
+      "content": "基于 Ookla speedtest.net 服务，支持全球/区域测速，展示网速、延迟、数据包丢失，完整测试耗流量较大（约 90G），限流量服务器建议选区域测试。\n\n使用（任意一条命令，复制即可执行）：\n```bash\ncurl -sL network-speed.xyz | bash\n```\n```bash\nwget -qO- network-speed.xyz | bash\n```\n地址：https://network-speed.xyz/",
+      "excerpt": "基于 Ookla speedtest.net 服务，支持全球/区域测速，展示网速、延迟、数据包丢失，完整测试耗流量较大（约 90G），限流量服务器建议选区域测试。 使用（任意一条命令，复制即可执行）： 地址：https://network-speed.xyz/",
+      "id": "411-network-speedxyz"
+    },
+    {
+      "level": 4,
+      "heading": "4.1.2 i-abc / Speedtest",
+      "content": "多功能自更新测速脚本，支持大陆三网+教育网 IPv4 多线程测速。\n\n使用（任意一条命令，复制即可执行）：\n```bash\nbash <(curl -sL bash.icu/speedtest)\n```\n```bash\nbash <(curl -sL https://raw.githubusercontent.com/i-abc/Speedtest/main/speedtest.sh)\n```\n地址：https://github.com/i-abc/speedtest",
+      "excerpt": "多功能自更新测速脚本，支持大陆三网+教育网 IPv4 多线程测速。 使用（任意一条命令，复制即可执行）： 地址：https://github.com/i-abc/speedtest",
+      "id": "412-i-abc--speedtest"
+    },
+    {
+      "level": 4,
+      "heading": "4.1.3 HyperSpeed",
+      "content": "专注中国大陆电信、联通、移动节点的测速工具。\n\n使用（复制即可执行）：\n```bash\nbash <(wget -qO- https://bench.im/hyperspeed)\n```\n地址：https://github.com/veoco/bim-core/tree/main",
+      "excerpt": "专注中国大陆电信、联通、移动节点的测速工具。 使用（复制即可执行）： 地址：https://github.com/veoco/bim-core/tree/main",
+      "id": "413-hyperspeed"
+    },
+    {
+      "level": 4,
+      "heading": "4.2.1 三网回程路由测试",
+      "content": "测试中国大陆电信、联通、移动回程路由状态。\n\n使用（复制即可执行）：\n```bash\ncurl https://raw.githubusercontent.com/zhanghanyun/backtrace/main/install.sh -sSf | sh\n```\n地址：https://github.com/zhanghanyun/backtrace",
+      "excerpt": "测试中国大陆电信、联通、移动回程路由状态。 使用（复制即可执行）： 地址：https://github.com/zhanghanyun/backtrace",
+      "id": "421-三网回程路由测试"
+    },
+    {
+      "level": 4,
+      "heading": "4.2.2 mtr_trace",
+      "content": "检测 VPS 回程国内三网路由的专用脚本。\n\n使用（复制即可执行）：\n```bash\ncurl https://raw.githubusercontent.com/zhucaidan/mtr_trace/main/mtr_trace.sh | bash\n```\n地址：https://github.com/zhucaidan/mtr_trace",
+      "excerpt": "检测 VPS 回程国内三网路由的专用脚本。 使用（复制即可执行）： 地址：https://github.com/zhucaidan/mtrtrace",
+      "id": "422-mtr_trace"
+    },
+    {
+      "level": 4,
+      "heading": "4.2.3 AutoTrace",
+      "content": "测试本机网络信息、IPv4/IPv6 三网回程 TCP 路由，支持自定义 IP 路由测试。\n\n使用（分步复制执行）：\n```bash\nwget -N --no-check-certificate https://raw.githubusercontent.com/Chennhaoo/Shell_Bash/master/AutoTrace.sh\n```\n```bash\nchmod +x AutoTrace.sh\n```\n```bash\nbash AutoTrace.sh\n```\n地址：https://github.com/Chennhaoo/Shell_Bash",
+      "excerpt": "测试本机网络信息、IPv4/IPv6 三网回程 TCP 路由，支持自定义 IP 路由测试。 使用（分步复制执行）： 地址：https://github.com/Chennhaoo/ShellBash",
+      "id": "423-autotrace"
+    },
+    {
+      "level": 4,
+      "heading": "4.2.4 BestTrace 回程测试",
+      "content": "输出 BestTrace 原生回程路由结果，支持多地电信/联通节点测试。\n\n使用（复制即可执行）：\n```bash\nwget -qO- git.io/besttrace | bash\n```\n地址：https://github.com/zq/shell",
+      "excerpt": "输出 BestTrace 原生回程路由结果，支持多地电信/联通节点测试。 使用（复制即可执行）： 地址：https://github.com/zq/shell",
+      "id": "424-besttrace-回程测试"
+    },
+    {
+      "level": 3,
+      "heading": "5.1 RegionRestrictionCheck",
+      "content": "测试各类流媒体平台（Netflix、Disney+ 等）及游戏的区域限制解锁情况。\n\n使用（复制即可执行）：\n```bash\nbash <(curl -L -s check.unlock.media)\n```\n地址：https://github.com/lmc999/RegionRestrictionCheck",
+      "excerpt": "测试各类流媒体平台（Netflix、Disney+ 等）及游戏的区域限制解锁情况。 使用（复制即可执行）： 地址：https://github.com/lmc999/RegionRestrictionCheck",
+      "id": "51-regionrestrictioncheck"
+    },
+    {
+      "level": 3,
+      "heading": "5.2 MediaUnlockTest",
+      "content": "更快的流媒体检测工具，支持按区域分类检测（跨国/港台/日本等平台）。\n\n使用（复制即可执行）：\n```bash\nbash <(curl -Ls unlock.moe)\n```\n地址：https://github.com/nkeonkeo/MediaUnlockTest",
+      "excerpt": "更快的流媒体检测工具，支持按区域分类检测（跨国/港台/日本等平台）。 使用（复制即可执行）： 地址：https://github.com/nkeonkeo/MediaUnlockTest",
+      "id": "52-mediaunlocktest"
+    },
+    {
+      "level": 3,
+      "heading": "5.3 NETFLIX-VERIFY",
+      "content": "专门检测 IPv4/IPv6 网络对 Netflix 的解锁情况（区分自制剧/非自制剧）。\n\n使用（分步复制执行）：\n```bash\nwget -O nf https://github.com/sjlleo/netflix-verify/releases/download/2.01/nf_2.01_linux_amd64\n```\n```bash\nchmod +x nf\n```\n```bash\nclear && ./nf\n```\n地址：https://github.com/sjlleo/netflix-verify",
+      "excerpt": "专门检测 IPv4/IPv6 网络对 Netflix 的解锁情况（区分自制剧/非自制剧）。 使用（分步复制执行）： 地址：https://github.com/sjlleo/netflix-verify",
+      "id": "53-netflix-verify"
+    },
+    {
+      "level": 3,
+      "heading": "5.4 TikTokCheck",
+      "content": "检测服务器 IP 对应的 TikTok 区域解锁状态。\n\n使用（复制即可执行）：\n```bash\nbash <(curl -s https://raw.githubusercontent.com/lmc999/TikTokCheck/main/tiktok.sh)\n```\n地址：https://github.com/lmc999/TikTokCheck",
+      "excerpt": "检测服务器 IP 对应的 TikTok 区域解锁状态。 使用（复制即可执行）： 地址：https://github.com/lmc999/TikTokCheck",
+      "id": "54-tiktokcheck"
+    },
+    {
+      "level": 3,
+      "heading": "5.5 OpenAI-Checker",
+      "content": "检测服务器 IP 是否支持访问 ChatGPT（区分 IPv4/IPv6）。\n\n使用（复制即可执行）：\n```bash\nbash <(curl -Ls https://cdn.jsdelivr.net/gh/missuo/OpenAI-Checker/openai.sh)\n```\n地址：https://github.com/missuo/OpenAI-Checker",
+      "excerpt": "检测服务器 IP 是否支持访问 ChatGPT（区分 IPv4/IPv6）。 使用（复制即可执行）： 地址：https://github.com/missuo/OpenAI-Checker",
+      "id": "55-openai-checker"
+    },
+    {
+      "level": 2,
+      "heading": "6. 注意事项",
+      "content": "1. 进行 Geekbench 测试需服务器至少 1G 可用内存，内存不足请先开启 SWAP；\n2. Geekbench 测试约耗时 10 分钟，Unixbench 耗时更长（10-30 分钟）；\n3. 部分脚本会输出服务器 IP，复制/截屏分享时请模糊化处理。",
+      "excerpt": "进行 Geekbench 测试需服务器至少 1G 可用内存，内存不足请先开启 SWAP； Geekbench 测试约耗时 10 分钟，Unixbench 耗时更长（10-30 分钟）； 部分脚本会输出服务器 IP，复制/截屏分享时请模糊化处理。",
+      "id": "6-注意事项"
+    }
+  ]
+}

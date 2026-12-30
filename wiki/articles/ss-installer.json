@@ -1,0 +1,119 @@
+{
+  "id": "ss-installer",
+  "title": "Shadowsocks 四版本一键安装脚本",
+  "description": "Shadowsocks-Python、R、Go、libev 四版本一键安装、配置、卸载、启动命令及配置文件路径完整说明",
+  "published": "2026-02-21T00:00:00.000Z",
+  "url": "https://kirito597.github.io/posts/ss-installer/",
+  "jsonUrl": "https://kirito597.github.io/wiki/articles/ss-installer.json",
+  "markdownUrl": "https://kirito597.github.io/wiki/articles/ss-installer.md",
+  "category": "资源推荐",
+  "tags": [
+    "Shadowsocks",
+    "Linux",
+    "一键脚本",
+    "代理"
+  ],
+  "headings": [
+    "本脚本适用环境",
+    "默认配置",
+    "使用方法",
+    "安装完成后脚本提示示例",
+    "客户端下载",
+    "卸载方法",
+    "启动脚本",
+    "默认配置文件",
+    "方案一：安装 Rust 版本的 Shadowsocks（推荐）",
+    "方式一：前台运行（适合测试）",
+    "方式二：后台运行（推荐）",
+    "方式三：使用 OpenRC 服务"
+  ],
+  "excerpt": "Shadowsocks-Python、R、Go、libev 四版本一键安装、配置、卸载、启动命令及配置文件路径完整说明",
+  "characterCount": 1154,
+  "content": "## Shadowsocks 四版本一键安装脚本使用教程\n\n## 本脚本适用环境\n系统支持：CentOS 6+，Debian 7+，Ubuntu 12+\n内存要求：≥128M\n日期：2020 年 06 月 01 日\n\n## 默认配置\n服务器端口：自己设定（如不设定，默认从 9000-19999 之间随机生成）\n密码：自己设定（如不设定，默认为 teddysun.com）\n加密方式：自己设定（如不设定，Python 和 libev 版默认为 aes-256-gcm，R 和 Go 版默认为 aes-256-cfb）\n协议（protocol）：自己设定（如不设定，默认为 origin）（仅限 ShadowsocksR 版）\n混淆（obfs）：自己设定（如不设定，默认为 plain）（仅限 ShadowsocksR 版）\n\n备注：脚本默认创建单用户配置文件，如需配置多用户，请手动修改相应的配置文件后重启即可。\n\n## 使用方法\n使用 root 用户登录，运行以下命令：\n```bash\nwget --no-check-certificate -O shadowsocks-all.sh https://raw.githubusercontent.com/teddysun/shadowsocks_install/master/shadowsocks-all.sh\nchmod +x shadowsocks-all.sh\n./shadowsocks-all.sh 2>&1 | tee shadowsocks-all.log\n```\n\n## 安装完成后脚本提示示例\n```\nCongratulations, your_shadowsocks_version install completed!\nYour Server IP        :your_server_ip\nYour Server Port      :your_server_port\nYour Password         :your_password\nYour Encryption Method:your_encryption_method\n\nYour QR Code: (For Shadowsocks Windows, OSX, Android and iOS clients)\n ss://your_encryption_method:your_password@your_server_ip:your_server_port\nYour QR Code has been saved as a PNG file path:\n your_path.png\n\nWelcome to visit:https://teddysun.com/486.html\nEnjoy it!\n```\n\n## 客户端下载\nShadowsocks 客户端下载：\n- 安卓：[https://github.com/shadowsocks/shadowsocks-android](https://github.com/shadowsocks/shadowsocks-android)\n- Windows：[https://github.com/shadowsocks/shadowsocks-windows](https://github.com/shadowsocks/shadowsocks-windows)\n\nv2rayNG 客户端下载：\n- Windows 客户端：[https://github.com/2dust/v2rayN/releases](https://github.com/2dust/v2rayN/releases)\n- Android 客户端：[https://github.com/2dust/v2rayNG/releases](https://github.com/2dust/v2rayNG/releases)\n\n## 卸载方法\n若已安装多个版本，则卸载时也需多次运行（每次卸载一种）。\n\n使用 root 用户登录，运行：\n```bash\n./shadowsocks-all.sh uninstall\n```\n\n## 启动脚本\n启动脚本后面的参数含义，从左至右依次为：启动，停止，重启，查看状态。\n\n**Shadowsocks-Python 版R 版Go 版ibev 版：**\n```bash\n/etc/init.d/shadowsocks-python start | stop | restart | status\n```\n```bash\n/etc/init.d/shadowsocks-r start | stop | restart | status\n```\n```bash\n/etc/init.d/shadowsocks-go start | stop | restart | status\n```\n```bash\n/etc/init.d/shadowsocks-libev start | stop | restart | status\n```\n\n## 默认配置文件\n```text\n/etc/shadowsocks/config.json\n```\n\n## Alpine Linux v3.20 系统\n### 解决方案\n\n#### 方案一：安装 Rust 版本的 Shadowsocks（推荐）\n在 Alpine Linux v3.20 的社区仓库中，有一个更现代、性能更好的 Rust 版本 `shadowsocks-rust`，你可以直接安装它：\n\n1. **安装 `shadowsocks-rust`**\n```bash\napk update\napk add shadowsocks-rust\n```\n\n2. **创建配置文件**\n```bash\nmkdir -p /etc/shadowsocks\ncat > /etc/shadowsocks/config.json << 'EOF'\n{\n    \"server\": \"0.0.0.0\",\n    \"server_port\": 8388,\n    \"password\": \"123456\",\n    \"method\": \"aes-256-gcm\",\n    \"mode\": \"tcp_and_udp\"\n}\nEOF\n```\n请将 `123456` 替换为你自己的密码。\n\n### 正确启动方式\n\n#### 方式一：前台运行（适合测试）\n直接运行，会占用当前终端：\n```bash\nssserver -c /etc/shadowsocks/config.json\n```\n\n#### 方式二：后台运行（推荐）\n使用 `nohup` 或 `&` 让服务在后台运行：\n```bash\n# 使用 & 放到后台\nssserver -c /etc/shadowsocks/config.json &\n\n# 或者使用 nohup，即使关闭终端也继续运行\nnohup ssserver -c /etc/shadowsocks/config.json > /var/log/shadowsocks.log 2>&1 &\n```\n\n#### 方式三：使用 OpenRC 服务\nAlpine 提供了官方的 OpenRC 服务脚本，你可以这样管理：\n\n1. 启动服务：\n```bash\nrc-service shadowsocks-rust start\n```\n\n2. 设置开机自启：\n```bash\nrc-update add shadowsocks-rust default\n```\n\n3. 查看服务状态：\n```bash\nrc-service shadowsocks-rust status\n```",
+  "sections": [
+    {
+      "level": 2,
+      "heading": "本脚本适用环境",
+      "content": "系统支持：CentOS 6+，Debian 7+，Ubuntu 12+\n内存要求：≥128M\n日期：2020 年 06 月 01 日",
+      "excerpt": "系统支持：CentOS 6+，Debian 7+，Ubuntu 12+ 内存要求：≥128M 日期：2020 年 06 月 01 日",
+      "id": "本脚本适用环境"
+    },
+    {
+      "level": 2,
+      "heading": "默认配置",
+      "content": "服务器端口：自己设定（如不设定，默认从 9000-19999 之间随机生成）\n密码：自己设定（如不设定，默认为 teddysun.com）\n加密方式：自己设定（如不设定，Python 和 libev 版默认为 aes-256-gcm，R 和 Go 版默认为 aes-256-cfb）\n协议（protocol）：自己设定（如不设定，默认为 origin）（仅限 ShadowsocksR 版）\n混淆（obfs）：自己设定（如不设定，默认为 plain）（仅限 ShadowsocksR 版）\n\n备注：脚本默认创建单用户配置文件，如需配置多用户，请手动修改相应的配置文件后重启即可。",
+      "excerpt": "服务器端口：自己设定（如不设定，默认从 9000-19999 之间随机生成） 密码：自己设定（如不设定，默认为 teddysun.com） 加密方式：自己设定（如不设定，Python 和 libev 版默认为 aes-256-gcm，R 和 Go 版默认为 aes-256-cfb） 协议（protocol）：自己设定（如不设定，默认为 origin）（仅限 ShadowsocksR 版） 混淆（obfs）：自己设定（如不设定，默认为 plain）（仅限 ShadowsocksR 版） 备注：脚本默认创建单用户配置文件，如需配置多用户，请手动修改相应的配置文件后重启即可。",
+      "id": "默认配置"
+    },
+    {
+      "level": 2,
+      "heading": "使用方法",
+      "content": "使用 root 用户登录，运行以下命令：\n```bash\nwget --no-check-certificate -O shadowsocks-all.sh https://raw.githubusercontent.com/teddysun/shadowsocks_install/master/shadowsocks-all.sh\nchmod +x shadowsocks-all.sh\n./shadowsocks-all.sh 2>&1 | tee shadowsocks-all.log\n```",
+      "excerpt": "使用 root 用户登录，运行以下命令：",
+      "id": "使用方法"
+    },
+    {
+      "level": 2,
+      "heading": "安装完成后脚本提示示例",
+      "content": "```\nCongratulations, your_shadowsocks_version install completed!\nYour Server IP        :your_server_ip\nYour Server Port      :your_server_port\nYour Password         :your_password\nYour Encryption Method:your_encryption_method\n\nYour QR Code: (For Shadowsocks Windows, OSX, Android and iOS clients)\n ss://your_encryption_method:your_password@your_server_ip:your_server_port\nYour QR Code has been saved as a PNG file path:\n your_path.png\n\nWelcome to visit:https://teddysun.com/486.html\nEnjoy it!\n```",
+      "excerpt": "",
+      "id": "安装完成后脚本提示示例"
+    },
+    {
+      "level": 2,
+      "heading": "客户端下载",
+      "content": "Shadowsocks 客户端下载：\n- 安卓：[https://github.com/shadowsocks/shadowsocks-android](https://github.com/shadowsocks/shadowsocks-android)\n- Windows：[https://github.com/shadowsocks/shadowsocks-windows](https://github.com/shadowsocks/shadowsocks-windows)\n\nv2rayNG 客户端下载：\n- Windows 客户端：[https://github.com/2dust/v2rayN/releases](https://github.com/2dust/v2rayN/releases)\n- Android 客户端：[https://github.com/2dust/v2rayNG/releases](https://github.com/2dust/v2rayNG/releases)",
+      "excerpt": "Shadowsocks 客户端下载： 安卓：https://github.com/shadowsocks/shadowsocks-android Windows：https://github.com/shadowsocks/shadowsocks-windows v2rayNG 客户端下载： Windows 客户端：https://github.com/2dust/v2rayN/releases Android 客户端：https://github.com/2dust/v2rayNG/releases",
+      "id": "客户端下载"
+    },
+    {
+      "level": 2,
+      "heading": "卸载方法",
+      "content": "若已安装多个版本，则卸载时也需多次运行（每次卸载一种）。\n\n使用 root 用户登录，运行：\n```bash\n./shadowsocks-all.sh uninstall\n```",
+      "excerpt": "若已安装多个版本，则卸载时也需多次运行（每次卸载一种）。 使用 root 用户登录，运行：",
+      "id": "卸载方法"
+    },
+    {
+      "level": 2,
+      "heading": "启动脚本",
+      "content": "启动脚本后面的参数含义，从左至右依次为：启动，停止，重启，查看状态。\n\n**Shadowsocks-Python 版R 版Go 版ibev 版：**\n```bash\n/etc/init.d/shadowsocks-python start | stop | restart | status\n```\n```bash\n/etc/init.d/shadowsocks-r start | stop | restart | status\n```\n```bash\n/etc/init.d/shadowsocks-go start | stop | restart | status\n```\n```bash\n/etc/init.d/shadowsocks-libev start | stop | restart | status\n```",
+      "excerpt": "启动脚本后面的参数含义，从左至右依次为：启动，停止，重启，查看状态。 Shadowsocks-Python 版R 版Go 版ibev 版：",
+      "id": "启动脚本"
+    },
+    {
+      "level": 2,
+      "heading": "默认配置文件",
+      "content": "```text\n/etc/shadowsocks/config.json\n```",
+      "excerpt": "",
+      "id": "默认配置文件"
+    },
+    {
+      "level": 4,
+      "heading": "方案一：安装 Rust 版本的 Shadowsocks（推荐）",
+      "content": "在 Alpine Linux v3.20 的社区仓库中，有一个更现代、性能更好的 Rust 版本 `shadowsocks-rust`，你可以直接安装它：\n\n1. **安装 `shadowsocks-rust`**\n```bash\napk update\napk add shadowsocks-rust\n```\n\n2. **创建配置文件**\n```bash\nmkdir -p /etc/shadowsocks\ncat > /etc/shadowsocks/config.json << 'EOF'\n{\n    \"server\": \"0.0.0.0\",\n    \"server_port\": 8388,\n    \"password\": \"123456\",\n    \"method\": \"aes-256-gcm\",\n    \"mode\": \"tcp_and_udp\"\n}\nEOF\n```\n请将 `123456` 替换为你自己的密码。",
+      "excerpt": "在 Alpine Linux v3.20 的社区仓库中，有一个更现代、性能更好的 Rust 版本 shadowsocks-rust，你可以直接安装它： 安装 shadowsocks-rust 创建配置文件 请将 123456 替换为你自己的密码。",
+      "id": "方案一安装-rust-版本的-shadowsocks推荐"
+    },
+    {
+      "level": 4,
+      "heading": "方式一：前台运行（适合测试）",
+      "content": "直接运行，会占用当前终端：\n```bash\nssserver -c /etc/shadowsocks/config.json\n```",
+      "excerpt": "直接运行，会占用当前终端：",
+      "id": "方式一前台运行适合测试"
+    },
+    {
+      "level": 4,
+      "heading": "方式二：后台运行（推荐）",
+      "content": "使用 `nohup` 或 `&` 让服务在后台运行：\n```bash\n# 使用 & 放到后台\nssserver -c /etc/shadowsocks/config.json &\n\n# 或者使用 nohup，即使关闭终端也继续运行\nnohup ssserver -c /etc/shadowsocks/config.json > /var/log/shadowsocks.log 2>&1 &\n```",
+      "excerpt": "使用 nohup 或 & 让服务在后台运行：",
+      "id": "方式二后台运行推荐"
+    },
+    {
+      "level": 4,
+      "heading": "方式三：使用 OpenRC 服务",
+      "content": "Alpine 提供了官方的 OpenRC 服务脚本，你可以这样管理：\n\n1. 启动服务：\n```bash\nrc-service shadowsocks-rust start\n```\n\n2. 设置开机自启：\n```bash\nrc-update add shadowsocks-rust default\n```\n\n3. 查看服务状态：\n```bash\nrc-service shadowsocks-rust status\n```",
+      "excerpt": "Alpine 提供了官方的 OpenRC 服务脚本，你可以这样管理： 启动服务： 设置开机自启： 查看服务状态：",
+      "id": "方式三使用-openrc-服务"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import"./translation-client.mmI-iw9J.js";function r(...n){return n.join("/").replace(/\/+/g,"/")}function o(n){return e(`/search/?q=${encodeURIComponent(n.trim())}`)}function e(n){return r("","/",n)}export{e as n,o as t};

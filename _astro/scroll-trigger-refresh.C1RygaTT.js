@@ -1,0 +1,1 @@
+var t=3,r=0,e=0,a=null;function l(n){if(a=n,!r){e=0,r=requestAnimationFrame(i);return}e>=t||(e+=1,cancelAnimationFrame(r),r=requestAnimationFrame(i))}function i(){r&&cancelAnimationFrame(r),r=0,e=0;const n=a;a=null,n?.refresh()}export{l as n,i as t};

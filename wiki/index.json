@@ -1,0 +1,775 @@
+{
+  "type": "BlogWikiIndex",
+  "version": 1,
+  "site": "https://kirito597.github.io/",
+  "generatedAt": "2026-12-30T13:25:04.653Z",
+  "articles": [
+    {
+      "id": "linux-bench",
+      "title": "Linux服务器性能网络测试脚本合集转载",
+      "description": "来自 tyooe.com 的 Linux 服务器性能/网络测试脚本合集(转载)",
+      "published": "2025-12-23T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/linux-bench/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/linux-bench.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/linux-bench.md",
+      "category": "资源推荐",
+      "tags": [
+        "分享"
+      ],
+      "headings": [
+        "1. 来自 tyooe.com 的 Linux 服务器性能/网络测试脚本合集(转载)",
+        "2.1 YABS (Yet Another Bench Script)",
+        "2.2 VPS 融合怪服务器测评脚本",
+        "go版本",
+        "2.3 LemonBench",
+        "2.4 Benchy",
+        "2.5 Bench.Monster",
+        "2.6 Bench.sh",
+        "2.7 Superbench.sh",
+        "3.1 Unixbench.sh",
+        "3.2 i-abc / GB5",
+        "3.3 memoryCheck",
+        "3.4 硬盘性能/通电时间检测（独立服务器）",
+        "4.1.1 network-speed.xyz",
+        "4.1.2 i-abc / Speedtest",
+        "4.1.3 HyperSpeed",
+        "4.2.1 三网回程路由测试",
+        "4.2.2 mtr_trace",
+        "4.2.3 AutoTrace",
+        "4.2.4 BestTrace 回程测试",
+        "5.1 RegionRestrictionCheck",
+        "5.2 MediaUnlockTest",
+        "5.3 NETFLIX-VERIFY",
+        "5.4 TikTokCheck",
+        "5.5 OpenAI-Checker",
+        "6. 注意事项"
+      ],
+      "excerpt": "来自 tyooe.com 的 Linux 服务器性能/网络测试脚本合集(转载)",
+      "characterCount": 3143
+    },
+    {
+      "id": "ai-prompt-fix",
+      "title": "使用AI提示词，让AI快速修改符合规范的文章",
+      "description": "介绍如何利用定制的AI提示词，快速将文章草稿处理成符合Mizuki Astro博客规范的Markdown文档。",
+      "published": "2025-11-05T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/ai-prompt-fix/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/ai-prompt-fix.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/ai-prompt-fix.md",
+      "category": "资源推荐",
+      "tags": [
+        "技术",
+        "效率",
+        "AI",
+        "博客"
+      ],
+      "headings": [
+        "使用AI提示词，让AI快速修改符合规范的文章",
+        "博客文章文件名（永久链接 slug）生成器。"
+      ],
+      "excerpt": "介绍如何利用定制的AI提示词，快速将文章草稿处理成符合Mizuki Astro博客规范的Markdown文档。",
+      "characterCount": 2488
+    },
+    {
+      "id": "pages-cms",
+      "title": "Pages CMS 部署教程：为 Astro 博客装上 Git 原生 CMS",
+      "description": "详解为 Astro 博客配置 Pages CMS 的完整流程，包含托管版部署、配置文件解读与自托管方案，实现 Git 原生内容管理体验。",
+      "published": "2026-09-06T00:00:00.000Z",
+      "updated": "2026-09-06T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/pages-cms/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/pages-cms.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/pages-cms.md",
+      "category": "部署教程",
+      "tags": [
+        "推荐",
+        "效率",
+        "教程",
+        "分享"
+      ],
+      "headings": [
+        "为什么选择 Pages CMS？",
+        "快速开始：托管版（推荐）",
+        "附录：Firefly 博客完整配置"
+      ],
+      "excerpt": "详解为 Astro 博客配置 Pages CMS 的完整流程，包含托管版部署、配置文件解读与自托管方案，实现 Git 原生内容管理体验。",
+      "characterCount": 1305
+    },
+    {
+      "id": "tavern-deploy",
+      "title": "VPS快速部署酒馆（SillyTavern）教程",
+      "description": "使用宝塔面板和Docker在VPS上一键部署SillyTavern酒馆，支持国内外节点，附带基础认证配置。",
+      "published": "2026-09-06T00:00:00.000Z",
+      "updated": "2026-09-06T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/tavern-deploy/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/tavern-deploy.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/tavern-deploy.md",
+      "category": "部署教程",
+      "tags": [
+        "部署",
+        "教程",
+        "Docker"
+      ],
+      "headings": [],
+      "excerpt": "使用宝塔面板和Docker在VPS上一键部署SillyTavern酒馆，支持国内外节点，附带基础认证配置。",
+      "characterCount": 308
+    },
+    {
+      "id": "waline-mail",
+      "title": "Waline评论邮件模板——紫罗兰永恒花园信笺",
+      "description": "使用紫罗兰永恒花园信笺风格定制Waline评论邮件模板，支持环境变量与服务端入口文件两种配置方式。",
+      "published": "2026-08-30T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/waline-mail/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/waline-mail.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/waline-mail.md",
+      "category": "部署教程",
+      "tags": [
+        "部署教程",
+        "Waline",
+        "邮件模板"
+      ],
+      "headings": [
+        "Waline评论邮件模板——紫罗兰永恒花园信笺",
+        "使用环境变量设置模板",
+        "使用服务端入口文件 index.cjs 变量设置模板"
+      ],
+      "excerpt": "使用紫罗兰永恒花园信笺风格定制Waline评论邮件模板，支持环境变量与服务端入口文件两种配置方式。",
+      "characterCount": 273
+    },
+    {
+      "id": "contentment",
+      "title": "知足者常乐",
+      "description": "当下才是真正的未来，在乎当下不是颓废，而是珍惜。",
+      "published": "2026-07-24T00:00:00.000Z",
+      "updated": "2026-09-06T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/contentment/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/contentment.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/contentment.md",
+      "category": "感悟杂记",
+      "tags": [
+        "随笔",
+        "碎碎念",
+        "个人"
+      ],
+      "headings": [],
+      "excerpt": "当下才是真正的未来，在乎当下不是颓废，而是珍惜。",
+      "characterCount": 250
+    },
+    {
+      "id": "openclaw",
+      "title": "超详细！OpenClaw 本地部署保姆级实战教学",
+      "description": "本文详细讲解 OpenClaw AI 助手框架在 Windows、macOS、Linux 下的本地部署、配置、常用命令与故障排除方法。",
+      "published": "2026-03-18T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/openclaw/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/openclaw.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/openclaw.md",
+      "category": "部署教程",
+      "tags": [
+        "OpenClaw",
+        "AI助手",
+        "本地部署",
+        "教程"
+      ],
+      "headings": [
+        "超详细！OpenClaw 本地部署保姆级实战教学",
+        "什么是 OpenClaw？",
+        "版本说明",
+        "基础要求",
+        "Windows 额外要求",
+        "macOS 额外要求",
+        "3.1 安装 WSL2",
+        "3.2 在 WSL2 中安装 Node.js",
+        "3.3 安装 OpenClaw",
+        "3.4 安装 Docker（可选，用于沙箱）",
+        "3.5 遇到问题？",
+        "方法二：Windows PowerShell 一键部署",
+        "4.1 安装 Homebrew（如果未安装）",
+        "方案 A：使用 Homebrew",
+        "方案 B：使用 nvm（推荐）",
+        "4.3 安装 OpenClaw",
+        "4.4 安装 Docker（可选）",
+        "4.5 Xcode Command Line Tools（可选）",
+        "5.1 启动向导",
+        "5.2 配置步骤",
+        "5.3 完成配置",
+        "5.4 快速测试",
+        "6.1 基础命令",
+        "6.2 Gateway 管理",
+        "6.3 配置管理",
+        "6.4 模型管理",
+        "6.5 频道管理",
+        "6.6 配对管理",
+        "6.7 消息发送",
+        "6.8 代理 & 会话 & 技能",
+        "6.9 日志与诊断",
+        "6.10 更新升级",
+        "7.1 定期检查",
+        "7.2 日志管理",
+        "7.3 备份配置",
+        "7.4 更新流程",
+        "7.5 监控告警（可选）",
+        "7.6 清理维护",
+        "8.1 快速诊断",
+        "命令找不到",
+        "Gateway 无法启动",
+        "无 API Key",
+        "频道无响应",
+        "8.3 紧急恢复",
+        "9.1 多代理配置",
+        "9.2 模型主备配置",
+        "9.3 频道配置示例",
+        "10. 常见问题",
+        "云服务器推荐",
+        "资源链接",
+        "✅ 快速参考卡"
+      ],
+      "excerpt": "本文详细讲解 OpenClaw AI 助手框架在 Windows、macOS、Linux 下的本地部署、配置、常用命令与故障排除方法。",
+      "characterCount": 2179
+    },
+    {
+      "id": "workbuddy",
+      "title": "WorkBuddy 部署与使用，微信、QQ、飞书直连！腾讯版 OpenClaw",
+      "description": "详解腾讯 WorkBuddy 桌面智能体工作台的下载安装、登录流程，及微信、QQ、飞书等主流 IM 平台的集成方法。",
+      "published": "2026-03-18T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/workbuddy/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/workbuddy.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/workbuddy.md",
+      "category": "部署教程",
+      "tags": [
+        "WorkBuddy",
+        "腾讯智能体",
+        "IM集成",
+        "部署教程"
+      ],
+      "headings": [
+        "基本介绍",
+        "1.1 下载安装包",
+        "1.2 执行安装",
+        "二、WorkBuddy 登录",
+        "三、主流 IM 平台集成指南",
+        "四、相关网址"
+      ],
+      "excerpt": "详解腾讯 WorkBuddy 桌面智能体工作台的下载安装、登录流程，及微信、QQ、飞书等主流 IM 平台的集成方法。",
+      "characterCount": 996
+    },
+    {
+      "id": "magic-calc",
+      "title": "2026马年春晚邓男子《惊喜定格》魔术计算器同款代码",
+      "description": "春晚邓男子计算器魔术《惊喜定格》完整源码与原理，可直接部署使用",
+      "published": "2026-03-04T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/magic-calc/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/magic-calc.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/magic-calc.md",
+      "category": "资源推荐",
+      "tags": [
+        "魔术",
+        "前端",
+        "春晚",
+        "源码"
+      ],
+      "headings": [
+        "2026马年春晚邓男子《惊喜定格》魔术计算器同款代码",
+        "代码原理",
+        "文件架构",
+        "演示",
+        "代码下载",
+        "魔术计算器代码"
+      ],
+      "excerpt": "春晚邓男子计算器魔术《惊喜定格》完整源码与原理，可直接部署使用",
+      "characterCount": 669
+    },
+    {
+      "id": "nezha-cf",
+      "title": "使用Docker部署哪吒监控v1 CloudFlare Tunnel版面板端",
+      "description": "详细介绍如何通过Docker部署哪吒监控v1的CloudFlare Tunnel版面板端，实现无公网IP的服务器监控运维，包含准备工作、部署步骤及相关配置。",
+      "published": "2026-03-03T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/nezha-cf/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/nezha-cf.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/nezha-cf.md",
+      "category": "部署教程",
+      "tags": [
+        "服务器监控",
+        "Docker部署",
+        "CloudFlare",
+        "哪吒监控"
+      ],
+      "headings": [
+        "哪吒面板简介",
+        "哪吒v1 Docker CloudFlare Tunnel版特性",
+        "准备工作",
+        "界面演示",
+        "1.1 创建Tunnel并保存CloudFlare Tunnel Token",
+        "1.2 新建CloudFlare Tunnel",
+        "1.3 提取CloudFlare Tunnel Token",
+        "1.4 开启CloudFlare域名GRPC流量代理",
+        "2.1 拉取项目并修改配置文件",
+        "2.2 启动容器",
+        "2.3 将Dash端映射到CloudFlare",
+        "2.4 添加应用程序路由",
+        "2.5 面板后台基础信息",
+        "3.0 (可选) 探针IP加到CF拦截白名单",
+        "4.0 (可选) 配置自动更新",
+        "5.0 (可选) 自动备份到Github",
+        "面板配置",
+        "Dashboard更新",
+        "AGENT配置"
+      ],
+      "excerpt": "详细介绍如何通过Docker部署哪吒监控v1的CloudFlare Tunnel版面板端，实现无公网IP的服务器监控运维，包含准备工作、部署步骤及相关配置。",
+      "characterCount": 2007
+    },
+    {
+      "id": "freehosts",
+      "title": "2026 免费托管平台合集｜静态/动态/AI全覆盖（真实体验）",
+      "description": "整理2026年真实可用的免费静态、动态、AI项目托管平台，包含Cloudflare、EdgeOne、Zeabur等实测推荐与选择指南。",
+      "published": "2026-03-01T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/freehosts/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/freehosts.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/freehosts.md",
+      "category": "资源推荐",
+      "tags": [
+        "免费托管",
+        "静态网站",
+        "动态部署",
+        "AI项目"
+      ],
+      "headings": [
+        "2026 免费托管平台合集｜静态/动态/AI全覆盖（真实体验）",
+        "一、静态托管（CF/EO/Vercel/Netlify/GitHub Pages等）",
+        "1. Cloudflare Pages（CF）（我最常用）",
+        "2. 腾讯云国际站 EdgeOne Pages（EO）（我最常用）",
+        "3. Vercel",
+        "4. Netlify",
+        "5. GitHub Pages",
+        "6. GitLab Pages",
+        "7. Kinsta Static Hosting",
+        "8. Surge.sh",
+        "9. 上码（yaobi.org）",
+        "10. 腾讯云 CloudBase 静态托管",
+        "二、全栈/动态托管",
+        "1. Zeabur｜（我最常用）",
+        "2. Render",
+        "3. Railway",
+        "4. Hugging Face Spaces",
+        "5. Supabase",
+        "三、平台怎么选？一句话总结"
+      ],
+      "excerpt": "整理2026年真实可用的免费静态、动态、AI项目托管平台，包含Cloudflare、EdgeOne、Zeabur等实测推荐与选择指南。",
+      "characterCount": 2425
+    },
+    {
+      "id": "cheap-hosts",
+      "title": "实测推荐！免费虚拟主机+超便宜服务器，学习建站测试必备",
+      "description": "分享一款自用四年多的高性价比云服务平台，有免费虚拟主机，多地区主机低至1元/月，香港服务器7元起，适合建站练手与网站测试。",
+      "published": "2026-02-28T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/cheap-hosts/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/cheap-hosts.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/cheap-hosts.md",
+      "category": "资源推荐",
+      "tags": [
+        "建站工具",
+        "云服务器",
+        "虚拟主机"
+      ],
+      "headings": [
+        "实测推荐！免费虚拟主机+超便宜服务器，学习建站测试必备",
+        "免费虚拟主机，直接白嫖用",
+        "多地区虚拟主机，低至 1 元/月",
+        "香港服务器超便宜，7 块起就能用",
+        "节点多、配置全，性价比拉满",
+        "我自己真实消费记录"
+      ],
+      "excerpt": "分享一款自用四年多的高性价比云服务平台，有免费虚拟主机，多地区主机低至1元/月，香港服务器7元起，适合建站练手与网站测试。",
+      "characterCount": 776
+    },
+    {
+      "id": "mc-backup",
+      "title": "Minecraft高级备份Advanced Backups 使用教程",
+      "description": "详细讲解Minecraft高级备份模组Advanced Backups的配置翻译、命令说明与三种备份类型的回档教程",
+      "published": "2026-02-21T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/mc-backup/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/mc-backup.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/mc-backup.md",
+      "category": "部署教程",
+      "tags": [
+        "Minecraft",
+        "服务端",
+        "备份教程",
+        "模组"
+      ],
+      "headings": [
+        "Minecraft高级备份Advanced Backups 使用教程",
+        "前言",
+        "zip（完全备份）",
+        "differential（差异备份）",
+        "incremental（增量备份）",
+        "回档教程",
+        "zip（完全备份）",
+        "differential（差异备份）",
+        "incremental（增量备份）",
+        "不备份地平线",
+        "命令说明",
+        "配置翻译"
+      ],
+      "excerpt": "详细讲解Minecraft高级备份模组Advanced Backups的配置翻译、命令说明与三种备份类型的回档教程",
+      "characterCount": 2073
+    },
+    {
+      "id": "ss-installer",
+      "title": "Shadowsocks 四版本一键安装脚本",
+      "description": "Shadowsocks-Python、R、Go、libev 四版本一键安装、配置、卸载、启动命令及配置文件路径完整说明",
+      "published": "2026-02-21T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/ss-installer/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/ss-installer.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/ss-installer.md",
+      "category": "资源推荐",
+      "tags": [
+        "Shadowsocks",
+        "Linux",
+        "一键脚本",
+        "代理"
+      ],
+      "headings": [
+        "本脚本适用环境",
+        "默认配置",
+        "使用方法",
+        "安装完成后脚本提示示例",
+        "客户端下载",
+        "卸载方法",
+        "启动脚本",
+        "默认配置文件",
+        "方案一：安装 Rust 版本的 Shadowsocks（推荐）",
+        "方式一：前台运行（适合测试）",
+        "方式二：后台运行（推荐）",
+        "方式三：使用 OpenRC 服务"
+      ],
+      "excerpt": "Shadowsocks-Python、R、Go、libev 四版本一键安装、配置、卸载、启动命令及配置文件路径完整说明",
+      "characterCount": 1154
+    },
+    {
+      "id": "binnav-cms",
+      "title": "BinNav-静态导航有后台，免费部署EdgeOne Pages和Cloudflare Pages",
+      "description": "一个现代化的网站导航页面，支持可视化管理后台、智能图标获取、拖拽排序和自动部署更新，可部署至EdgeOne Pages无需服务器",
+      "published": "2026-02-19T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/binnav-cms/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/binnav-cms.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/binnav-cms.md",
+      "category": "部署教程",
+      "tags": [
+        "导航页",
+        "EdgeOne",
+        "部署",
+        "静态应用"
+      ],
+      "headings": [
+        "BinNav-静态导航有后台，免费部署EdgeOne Pages和Cloudflare Pages",
+        "项目预览",
+        "手动部署",
+        "⚙️ 环境变量配置",
+        "✉️ Resend 邮件功能配置指南",
+        "本地开发"
+      ],
+      "excerpt": "一个现代化的网站导航页面，支持可视化管理后台、智能图标获取、拖拽排序和自动部署更新，可部署至EdgeOne Pages无需服务器",
+      "characterCount": 1882
+    },
+    {
+      "id": "imgbed",
+      "title": "免费图床 CloudFlare ImgBed 部署教程",
+      "description": "本文详细介绍基于 Cloudflare Pages 的开源文件托管工具 CloudFlare ImgBed 的部署、数据库配置、存储渠道与完整使用流程。",
+      "published": "2026-02-12T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/imgbed/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/imgbed.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/imgbed.md",
+      "category": "部署教程",
+      "tags": [
+        "Cloudflare",
+        "图床",
+        "部署教程",
+        "技术"
+      ],
+      "headings": [
+        "免费图床 CloudFlare ImgBed 部署教程",
+        "效果展示",
+        "Cloudflare Pages 部署",
+        "📂 第一步：Fork 项目",
+        "2.1 访问 Cloudflare Dashboard",
+        "2.2 连接 GitHub 仓库",
+        "2.3 配置项目设置",
+        "2.4 部署项目",
+        "🗄️ 第三步：配置数据库",
+        "3.1 KV 数据库配置",
+        "3.2 D1 数据库配置",
+        "🔄 第四步：重新部署",
+        "配置说明",
+        "🗂️ 存储渠道配置",
+        "访问管理后台",
+        "配置 Telegram 渠道",
+        "配置 R2 渠道",
+        "配置 S3 渠道",
+        "配置 Discord 渠道",
+        "配置 HuggingFace 渠道",
+        "🔒 安全设置",
+        "认证管理",
+        "图像审查",
+        "域名过滤",
+        "🌐 网页设置",
+        "🛠️ 其他设置",
+        "远端遥测",
+        "随机图像 API",
+        "访客图库",
+        "CloudFlare API Token",
+        "WebDAV",
+        "🔧 环境变量清单",
+        "基础认证配置",
+        "Telegram 渠道",
+        "功能开关配置",
+        "安全配置",
+        "CDN 缓存配置"
+      ],
+      "excerpt": "本文详细介绍基于 Cloudflare Pages 的开源文件托管工具 CloudFlare ImgBed 的部署、数据库配置、存储渠道与完整使用流程。",
+      "characterCount": 7852
+    },
+    {
+      "id": "mizuki-blog",
+      "title": "Mizuki 博客免费搭建指南",
+      "description": "一份从零开始，涵盖本地配置到部署上线的完整Mizuki静态博客搭建指南。",
+      "published": "2026-02-06T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/mizuki-blog/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/mizuki-blog.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/mizuki-blog.md",
+      "category": "部署教程",
+      "tags": [
+        "教程",
+        "博客",
+        "Mizuki",
+        "技术"
+      ],
+      "headings": [
+        "一、前期准备",
+        "必备工具",
+        "二、本地部署Mizuki",
+        "3.1 修改博客核心信息",
+        "3.2 清理冗余文件",
+        "四、部署上线（Cloudflare Pages）"
+      ],
+      "excerpt": "一份从零开始，涵盖本地配置到部署上线的完整Mizuki静态博客搭建指南。",
+      "characterCount": 1904
+    },
+    {
+      "id": "warp-ipv4",
+      "title": "通过 Cloudflare warp 为纯IPv6 添加IPV4出口 1Panel搭建网站",
+      "description": "尽量使用Ubuntu-22.04以上Debian11及以上，以防在纯IPV6访问面板出现问题。",
+      "published": "2025-11-25T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/warp-ipv4/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/warp-ipv4.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/warp-ipv4.md",
+      "category": "部署教程",
+      "tags": [
+        "分享"
+      ],
+      "headings": [
+        "1.连接服务器",
+        "2.添加 IPv4 出口地址",
+        "3.搭建 1Panel 面板",
+        "配置 AAAA 类型解析记录"
+      ],
+      "excerpt": "尽量使用Ubuntu-22.04以上Debian11及以上，以防在纯IPV6访问面板出现问题。",
+      "characterCount": 1689
+    },
+    {
+      "id": "tavern-addons",
+      "title": "SillyTaverm酒馆实用插件&资源推荐",
+      "description": "SillyTaverm酒馆实用插件&资源推荐",
+      "published": "2025-10-20T00:00:00.000Z",
+      "updated": "2026-09-06T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/tavern-addons/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/tavern-addons.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/tavern-addons.md",
+      "category": "资源推荐",
+      "tags": [
+        "分享"
+      ],
+      "headings": [
+        "1. 酒馆助手 (Tavern-Helper)",
+        "1.1提示词模板语法（提示词模板）",
+        "2. Amily2号助手（总结工具）",
+        "3. 记忆表格（长期聊卡防忘事）",
+        "4. 酒馆助手脚本：字体管理器",
+        "5. 酒馆助手脚本：全自动总结",
+        "6. 酒馆助手脚本：预设正则绑定器",
+        "7.1 小回的剧场",
+        "7.2 情绪稳定器",
+        "7.3 我们需要更多的衣服"
+      ],
+      "excerpt": "SillyTaverm酒馆实用插件&资源推荐",
+      "characterCount": 1972
+    },
+    {
+      "id": "astrbot-boot",
+      "title": "快速启动AstrBot及NapCatQQ脚本",
+      "description": "一个AstrBot在Termux容器部署时快速启动AstrBot及NapCatQQ脚本",
+      "published": "2025-08-30T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/astrbot-boot/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/astrbot-boot.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/astrbot-boot.md",
+      "category": "资源推荐",
+      "tags": [
+        "分享"
+      ],
+      "headings": [
+        "第一步：创建管理脚本",
+        "第二步：复制粘贴内容",
+        "第三步：保存文件",
+        "第四步：给脚本添加执行权限",
+        "第五步：使用脚本管理机器人",
+        "使用示例流程：",
+        "结束提示"
+      ],
+      "excerpt": "一个AstrBot在Termux容器部署时快速启动AstrBot及NapCatQQ脚本",
+      "characterCount": 444
+    },
+    {
+      "id": "anti-attack",
+      "title": "一个可能有效的防攻击代码….",
+      "description": "一个可能有效的防攻击代码….",
+      "published": "2025-01-31T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/anti-attack/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/anti-attack.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/anti-attack.md",
+      "category": "资源推荐",
+      "tags": [],
+      "headings": [],
+      "excerpt": "一个可能有效的防攻击代码….",
+      "characterCount": 83
+    },
+    {
+      "id": "bili-unfollow",
+      "title": "B站批量取消关注移除粉丝",
+      "description": "B站批量取消关注移除粉丝",
+      "published": "2025-01-31T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/bili-unfollow/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/bili-unfollow.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/bili-unfollow.md",
+      "category": "资源推荐",
+      "tags": [
+        "分享"
+      ],
+      "headings": [
+        "版本一，自动翻页",
+        "版本二",
+        "批量移除粉丝"
+      ],
+      "excerpt": "B站批量取消关注移除粉丝",
+      "characterCount": 127
+    },
+    {
+      "id": "bt-default",
+      "title": "一个粉的宝塔默认页面系列",
+      "description": "一个粉的宝塔默认页面系列",
+      "published": "2025-01-31T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/bt-default/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/bt-default.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/bt-default.md",
+      "category": "资源推荐",
+      "tags": [
+        "分享"
+      ],
+      "headings": [
+        "1.站点搭建成功提示",
+        "2.404提示页面",
+        "3.没有页面提示",
+        "4.服务已停止",
+        "5.域名停靠待启用"
+      ],
+      "excerpt": "一个粉的宝塔默认页面系列",
+      "characterCount": 221
+    },
+    {
+      "id": "ccp-100",
+      "title": "中国共产党成立100周年纪念单页",
+      "description": "中国共产党成立100周年纪念单页",
+      "published": "2025-01-31T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/ccp-100/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/ccp-100.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/ccp-100.md",
+      "category": "资源推荐",
+      "tags": [
+        "分享"
+      ],
+      "headings": [],
+      "excerpt": "中国共产党成立100周年纪念单页",
+      "characterCount": 68
+    },
+    {
+      "id": "hello-qgxs",
+      "title": "Hello&Qgxs引导页",
+      "description": "Hello&Qgxs引导页,托管Cloudflar",
+      "published": "2025-01-31T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/hello-qgxs/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/hello-qgxs.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/hello-qgxs.md",
+      "category": "资源推荐",
+      "tags": [
+        "分享"
+      ],
+      "headings": [],
+      "excerpt": "Hello&Qgxs引导页,托管Cloudflar",
+      "characterCount": 84
+    },
+    {
+      "id": "lying-flat",
+      "title": "《“躺平”也是一种艺术》",
+      "description": "躺平",
+      "published": "2025-01-31T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/lying-flat/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/lying-flat.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/lying-flat.md",
+      "category": "感悟杂记",
+      "tags": [
+        "分享",
+        "思考"
+      ],
+      "headings": [],
+      "excerpt": "躺平",
+      "characterCount": 671
+    },
+    {
+      "id": "fuwari-guide",
+      "title": "Fuwari & Mizuki 博客模板简易使用指南",
+      "description": "Fuwari & Mizuki 博客模板的使用方法",
+      "published": "2025-01-30T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/fuwari-guide/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/fuwari-guide.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/fuwari-guide.md",
+      "category": "资源推荐",
+      "tags": [
+        "博客搭建"
+      ],
+      "headings": [
+        "文章前置元数据说明",
+        "文章文件的存放位置",
+        "推荐文章分类",
+        "推荐文章标签",
+        "配置示例",
+        "Mizuki"
+      ],
+      "excerpt": "Fuwari & Mizuki 博客模板的使用方法",
+      "characterCount": 1248
+    },
+    {
+      "id": "about",
+      "title": "关于本站与博客演进",
+      "description": "一名在校学生的博客成长史——从Typecho到Astro+Fuwari，从光影梦到记录初心，附内容规范与交流方式。",
+      "published": "2025-01-29T00:00:00.000Z",
+      "url": "https://kirito597.github.io/posts/about/",
+      "jsonUrl": "https://kirito597.github.io/wiki/articles/about.json",
+      "markdownUrl": "https://kirito597.github.io/wiki/articles/about.md",
+      "category": "生活日常",
+      "tags": [
+        "关于",
+        "博客",
+        "个人"
+      ],
+      "headings": [],
+      "excerpt": "一名在校学生的博客成长史——从Typecho到Astro+Fuwari，从光影梦到记录初心，附内容规范与交流方式。",
+      "characterCount": 1890
+    }
+  ]
+}

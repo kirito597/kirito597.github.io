@@ -1,0 +1,175 @@
+{
+  "id": "nezha-cf",
+  "title": "使用Docker部署哪吒监控v1 CloudFlare Tunnel版面板端",
+  "description": "详细介绍如何通过Docker部署哪吒监控v1的CloudFlare Tunnel版面板端，实现无公网IP的服务器监控运维，包含准备工作、部署步骤及相关配置。",
+  "published": "2026-03-03T00:00:00.000Z",
+  "url": "https://kirito597.github.io/posts/nezha-cf/",
+  "jsonUrl": "https://kirito597.github.io/wiki/articles/nezha-cf.json",
+  "markdownUrl": "https://kirito597.github.io/wiki/articles/nezha-cf.md",
+  "category": "部署教程",
+  "tags": [
+    "服务器监控",
+    "Docker部署",
+    "CloudFlare",
+    "哪吒监控"
+  ],
+  "headings": [
+    "哪吒面板简介",
+    "哪吒v1 Docker CloudFlare Tunnel版特性",
+    "准备工作",
+    "界面演示",
+    "1.1 创建Tunnel并保存CloudFlare Tunnel Token",
+    "1.2 新建CloudFlare Tunnel",
+    "1.3 提取CloudFlare Tunnel Token",
+    "1.4 开启CloudFlare域名GRPC流量代理",
+    "2.1 拉取项目并修改配置文件",
+    "2.2 启动容器",
+    "2.3 将Dash端映射到CloudFlare",
+    "2.4 添加应用程序路由",
+    "2.5 面板后台基础信息",
+    "3.0 (可选) 探针IP加到CF拦截白名单",
+    "4.0 (可选) 配置自动更新",
+    "5.0 (可选) 自动备份到Github",
+    "面板配置",
+    "Dashboard更新",
+    "AGENT配置"
+  ],
+  "excerpt": "详细介绍如何通过Docker部署哪吒监控v1的CloudFlare Tunnel版面板端，实现无公网IP的服务器监控运维，包含准备工作、部署步骤及相关配置。",
+  "characterCount": 2007,
+  "content": "## 使用Docker部署哪吒监控v1 CloudFlare Tunnel版面板端\n## 哪吒面板简介\n哪吒监控是一款自托管、轻量级的服务器和网站监控运维工具。支持监控系统状态、HTTP（SSL 证书更改、即将过期、过期）、TCP、Ping，并支持推送警报、运行计划任务和 Web 终端。\n\n[查看原图 · 哪吒监控官网截图](https://img.3181314.xyz/file/博客/1772523329936_https_nezha.wiki_index.html_哪吒监控_-_服务器监控与运维工具___22495_edit_225923870811210.webp)\n\n**官方网站**：[https://nezha.wiki](https://nezha.wiki)\n**官方Github**：[https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha)\n**哪吒v1 Docker CloudFlare Tunnel版Github**：[https://github.com/yumusb/nezha-new](https://github.com/yumusb/nezha-new)\n\n## 哪吒v1 Docker CloudFlare Tunnel版特性\n- 不暴露公网IP，防止被攻击\n- 单栈转双栈，IPv4/IPv6都能用，纯IPv6服务器也方便挂探针\n- 除中国大陆境内网络外，走CF基本都优化\n- 开箱即用，迁移与备份方便\n\n## 准备工作\n【必需】一台服务器\n【cf版必须】域名一枚，并已经接入CloudFlare\n**注意**：教程并没有Docker 安装步骤\n\n## 界面演示\n[查看原图 · 哪吒监控界面演示](https://img.3181314.xyz/file/博客/1772523474329_mark.via_20260303153735.webp)\n\n## 部署哪吒监控\n### 1.1 创建Tunnel并保存CloudFlare Tunnel Token\n使用CloudFlare账号登入[https://one.dash.cloudflare.com](https://one.dash.cloudflare.com)，然后在左侧边栏找到Tunnel–>网络->连接器\n\n### 1.2 新建CloudFlare Tunnel\n点击创建隧道（Create a tunnel）以创建一个新的CloudFlare Tunnel，选择隧道类型为Cloudflared，点击选择Cloudflared进入下一步，为隧道命名后，点击保存隧道（Save tunnel）即可。\n\n### 1.3 提取CloudFlare Tunnel Token\n任意环境下复制命令，ey开头的省略字符串就是CloudFlare Tunnel Token，复制命令后自行提取即可。\n[查看原图 · 提取CloudFlare Tunnel Token](https://img.3181314.xyz/file/博客/1772523610008_Screenshot_20260303_153953_com_hihonor_hnmagicportal_MagicPortalServiceActivity.webp)\n\n### 1.4 开启CloudFlare域名GRPC流量代理\n进入Cloudflare，打开已接入的域名页面，点击网络，拉到最下方，将gPRC启用即可。\n[查看原图 · 开启GRPC流量代理](https://img.3181314.xyz/file/博客/1772523729634_40fbc15e815677d1f36c2ccff4f857a5_edit_226357700589326.webp)\n\n### 2.1 拉取项目并修改配置文件\n```bash\ngit clone https://github.com/yumusb/nezha-new.git\n```\n进入项目文件夹，编辑 .env 文件，将其中的 TUNNEL_TOKEN 替换为自己申请的CloudFlare Tunnel Token。\n\n### 2.2 启动容器\n```bash\ndocker compose up -d\n```\n\n### 2.3 将Dash端映射到CloudFlare\n回到[https://one.dash.cloudflare.com](https://one.dash.cloudflare.com)，在左侧边栏找到网络–>Tunnels（Networks > Tunnels），找到之前创建的隧道，点击同一行最右端的三个点，选择配置（Configure）。\n\n### 2.4 添加应用程序路由\n点击已发布应用程序路由，点击添加已发布应用程序路由，添加一个自定义域名（主机名称），指向`http://nginx:80`后保存即可。\n[查看原图 · 添加应用程序路由](https://img.3181314.xyz/file/博客/1772523847783_6711ab7472f30db7085befe7f780bb61_edit_226462923103557.webp)\n\n此时访问在CF穿透的域名，即可正常使用哪吒监控面板！\n\n### 2.5 面板后台基础信息\n- 后台地址：/dashboard\n- 默认密码：admin/admin\n\n### 3.0 (可选) 探针IP加到CF拦截白名单\n由于探针上报日志频繁，且VPS的IP质量参差不齐，可能会被CF误拦截导致无法正常工作，可添加白名单。\n操作路径：安全性-WAF-工具\n参考文档：[https://developers.cloudflare.com/waf/tools/ip-access-rules/](https://developers.cloudflare.com/waf/tools/ip-access-rules/)\n\n### 4.0 (可选) 配置自动更新\n将watchtower相关的注释禁用，修改.env文件中的`TELEGRAM_BOT_TOKEN`、`TELEGRAM_CHAT_ID`，即可实现更新通知。\n\n### 5.0 (可选) 自动备份到Github\n将backup相关的注释禁用，修改.env文件中的`GITHUB_USER`、`GITHUB_TOKEN`、`GIT_REMOTE_URL`、`CRON_SCHEDULE`，即可实现自动备份到Github。\n\n## 面板配置\n进入后台配置地址`/dashboard/settings`进行如下设置：\n1. **Agent对接地址【域名/IP:端口】**：填写上述的 Public hostname:443，并将`Agent 使用 TLS 连接`选项打勾\n2. **真实IP请求头**：可填写`nz-realip`或者`CF-Connecting-IP`\n\n### Dashboard更新\n进入项目目录下（compose.yml同级），执行以下命令即可更新：\n```bash\ndocker compose pull\ndocker compose up -d \n```\n\n## AGENT配置\n在dashboard右上角复制安装命令，**注意**手动修改参数中的8008端口为443（未修改Agent对接地址时），并将TLS改为True（未修改配置文件中的TLS设置时）。",
+  "sections": [
+    {
+      "level": 2,
+      "heading": "哪吒面板简介",
+      "content": "哪吒监控是一款自托管、轻量级的服务器和网站监控运维工具。支持监控系统状态、HTTP（SSL 证书更改、即将过期、过期）、TCP、Ping，并支持推送警报、运行计划任务和 Web 终端。\n\n[查看原图 · 哪吒监控官网截图](https://img.3181314.xyz/file/博客/1772523329936_https_nezha.wiki_index.html_哪吒监控_-_服务器监控与运维工具___22495_edit_225923870811210.webp)\n\n**官方网站**：[https://nezha.wiki](https://nezha.wiki)\n**官方Github**：[https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha)\n**哪吒v1 Docker CloudFlare Tunnel版Github**：[https://github.com/yumusb/nezha-new](https://github.com/yumusb/nezha-new)",
+      "excerpt": "哪吒监控是一款自托管、轻量级的服务器和网站监控运维工具。支持监控系统状态、HTTP（SSL 证书更改、即将过期、过期）、TCP、Ping，并支持推送警报、运行计划任务和 Web 终端。 查看原图 · 哪吒监控官网截图 官方网站：https://nezha.wiki 官方Github：https://github.com/nezhahq/nezha 哪吒v1 Docker CloudFlare Tunnel版Github：https://github.com/yumusb/nezha-new",
+      "id": "哪吒面板简介"
+    },
+    {
+      "level": 2,
+      "heading": "哪吒v1 Docker CloudFlare Tunnel版特性",
+      "content": "- 不暴露公网IP，防止被攻击\n- 单栈转双栈，IPv4/IPv6都能用，纯IPv6服务器也方便挂探针\n- 除中国大陆境内网络外，走CF基本都优化\n- 开箱即用，迁移与备份方便",
+      "excerpt": "不暴露公网IP，防止被攻击 单栈转双栈，IPv4/IPv6都能用，纯IPv6服务器也方便挂探针 除中国大陆境内网络外，走CF基本都优化 开箱即用，迁移与备份方便",
+      "id": "哪吒v1-docker-cloudflare-tunnel版特性"
+    },
+    {
+      "level": 2,
+      "heading": "准备工作",
+      "content": "【必需】一台服务器\n【cf版必须】域名一枚，并已经接入CloudFlare\n**注意**：教程并没有Docker 安装步骤",
+      "excerpt": "【必需】一台服务器 【cf版必须】域名一枚，并已经接入CloudFlare 注意：教程并没有Docker 安装步骤",
+      "id": "准备工作"
+    },
+    {
+      "level": 2,
+      "heading": "界面演示",
+      "content": "[查看原图 · 哪吒监控界面演示](https://img.3181314.xyz/file/博客/1772523474329_mark.via_20260303153735.webp)",
+      "excerpt": "查看原图 · 哪吒监控界面演示",
+      "id": "界面演示"
+    },
+    {
+      "level": 3,
+      "heading": "1.1 创建Tunnel并保存CloudFlare Tunnel Token",
+      "content": "使用CloudFlare账号登入[https://one.dash.cloudflare.com](https://one.dash.cloudflare.com)，然后在左侧边栏找到Tunnel–>网络->连接器",
+      "excerpt": "使用CloudFlare账号登入https://one.dash.cloudflare.com，然后在左侧边栏找到Tunnel–>网络->连接器",
+      "id": "11-创建tunnel并保存cloudflare-tunnel-token"
+    },
+    {
+      "level": 3,
+      "heading": "1.2 新建CloudFlare Tunnel",
+      "content": "点击创建隧道（Create a tunnel）以创建一个新的CloudFlare Tunnel，选择隧道类型为Cloudflared，点击选择Cloudflared进入下一步，为隧道命名后，点击保存隧道（Save tunnel）即可。",
+      "excerpt": "点击创建隧道（Create a tunnel）以创建一个新的CloudFlare Tunnel，选择隧道类型为Cloudflared，点击选择Cloudflared进入下一步，为隧道命名后，点击保存隧道（Save tunnel）即可。",
+      "id": "12-新建cloudflare-tunnel"
+    },
+    {
+      "level": 3,
+      "heading": "1.3 提取CloudFlare Tunnel Token",
+      "content": "任意环境下复制命令，ey开头的省略字符串就是CloudFlare Tunnel Token，复制命令后自行提取即可。\n[查看原图 · 提取CloudFlare Tunnel Token](https://img.3181314.xyz/file/博客/1772523610008_Screenshot_20260303_153953_com_hihonor_hnmagicportal_MagicPortalServiceActivity.webp)",
+      "excerpt": "任意环境下复制命令，ey开头的省略字符串就是CloudFlare Tunnel Token，复制命令后自行提取即可。 查看原图 · 提取CloudFlare Tunnel Token",
+      "id": "13-提取cloudflare-tunnel-token"
+    },
+    {
+      "level": 3,
+      "heading": "1.4 开启CloudFlare域名GRPC流量代理",
+      "content": "进入Cloudflare，打开已接入的域名页面，点击网络，拉到最下方，将gPRC启用即可。\n[查看原图 · 开启GRPC流量代理](https://img.3181314.xyz/file/博客/1772523729634_40fbc15e815677d1f36c2ccff4f857a5_edit_226357700589326.webp)",
+      "excerpt": "进入Cloudflare，打开已接入的域名页面，点击网络，拉到最下方，将gPRC启用即可。 查看原图 · 开启GRPC流量代理",
+      "id": "14-开启cloudflare域名grpc流量代理"
+    },
+    {
+      "level": 3,
+      "heading": "2.1 拉取项目并修改配置文件",
+      "content": "```bash\ngit clone https://github.com/yumusb/nezha-new.git\n```\n进入项目文件夹，编辑 .env 文件，将其中的 TUNNEL_TOKEN 替换为自己申请的CloudFlare Tunnel Token。",
+      "excerpt": "进入项目文件夹，编辑 .env 文件，将其中的 TUNNELTOKEN 替换为自己申请的CloudFlare Tunnel Token。",
+      "id": "21-拉取项目并修改配置文件"
+    },
+    {
+      "level": 3,
+      "heading": "2.2 启动容器",
+      "content": "```bash\ndocker compose up -d\n```",
+      "excerpt": "",
+      "id": "22-启动容器"
+    },
+    {
+      "level": 3,
+      "heading": "2.3 将Dash端映射到CloudFlare",
+      "content": "回到[https://one.dash.cloudflare.com](https://one.dash.cloudflare.com)，在左侧边栏找到网络–>Tunnels（Networks > Tunnels），找到之前创建的隧道，点击同一行最右端的三个点，选择配置（Configure）。",
+      "excerpt": "回到https://one.dash.cloudflare.com，在左侧边栏找到网络–>Tunnels（Networks > Tunnels），找到之前创建的隧道，点击同一行最右端的三个点，选择配置（Configure）。",
+      "id": "23-将dash端映射到cloudflare"
+    },
+    {
+      "level": 3,
+      "heading": "2.4 添加应用程序路由",
+      "content": "点击已发布应用程序路由，点击添加已发布应用程序路由，添加一个自定义域名（主机名称），指向`http://nginx:80`后保存即可。\n[查看原图 · 添加应用程序路由](https://img.3181314.xyz/file/博客/1772523847783_6711ab7472f30db7085befe7f780bb61_edit_226462923103557.webp)\n\n此时访问在CF穿透的域名，即可正常使用哪吒监控面板！",
+      "excerpt": "点击已发布应用程序路由，点击添加已发布应用程序路由，添加一个自定义域名（主机名称），指向http://nginx:80后保存即可。 查看原图 · 添加应用程序路由 此时访问在CF穿透的域名，即可正常使用哪吒监控面板！",
+      "id": "24-添加应用程序路由"
+    },
+    {
+      "level": 3,
+      "heading": "2.5 面板后台基础信息",
+      "content": "- 后台地址：/dashboard\n- 默认密码：admin/admin",
+      "excerpt": "后台地址：/dashboard 默认密码：admin/admin",
+      "id": "25-面板后台基础信息"
+    },
+    {
+      "level": 3,
+      "heading": "3.0 (可选) 探针IP加到CF拦截白名单",
+      "content": "由于探针上报日志频繁，且VPS的IP质量参差不齐，可能会被CF误拦截导致无法正常工作，可添加白名单。\n操作路径：安全性-WAF-工具\n参考文档：[https://developers.cloudflare.com/waf/tools/ip-access-rules/](https://developers.cloudflare.com/waf/tools/ip-access-rules/)",
+      "excerpt": "由于探针上报日志频繁，且VPS的IP质量参差不齐，可能会被CF误拦截导致无法正常工作，可添加白名单。 操作路径：安全性-WAF-工具 参考文档：https://developers.cloudflare.com/waf/tools/ip-access-rules/",
+      "id": "30-可选-探针ip加到cf拦截白名单"
+    },
+    {
+      "level": 3,
+      "heading": "4.0 (可选) 配置自动更新",
+      "content": "将watchtower相关的注释禁用，修改.env文件中的`TELEGRAM_BOT_TOKEN`、`TELEGRAM_CHAT_ID`，即可实现更新通知。",
+      "excerpt": "将watchtower相关的注释禁用，修改.env文件中的TELEGRAMBOTTOKEN、TELEGRAMCHATID，即可实现更新通知。",
+      "id": "40-可选-配置自动更新"
+    },
+    {
+      "level": 3,
+      "heading": "5.0 (可选) 自动备份到Github",
+      "content": "将backup相关的注释禁用，修改.env文件中的`GITHUB_USER`、`GITHUB_TOKEN`、`GIT_REMOTE_URL`、`CRON_SCHEDULE`，即可实现自动备份到Github。",
+      "excerpt": "将backup相关的注释禁用，修改.env文件中的GITHUBUSER、GITHUBTOKEN、GITREMOTEURL、CRONSCHEDULE，即可实现自动备份到Github。",
+      "id": "50-可选-自动备份到github"
+    },
+    {
+      "level": 2,
+      "heading": "面板配置",
+      "content": "进入后台配置地址`/dashboard/settings`进行如下设置：\n1. **Agent对接地址【域名/IP:端口】**：填写上述的 Public hostname:443，并将`Agent 使用 TLS 连接`选项打勾\n2. **真实IP请求头**：可填写`nz-realip`或者`CF-Connecting-IP`",
+      "excerpt": "进入后台配置地址/dashboard/settings进行如下设置： Agent对接地址【域名/IP:端口】：填写上述的 Public hostname:443，并将Agent 使用 TLS 连接选项打勾 真实IP请求头：可填写nz-realip或者CF-Connecting-IP",
+      "id": "面板配置"
+    },
+    {
+      "level": 3,
+      "heading": "Dashboard更新",
+      "content": "进入项目目录下（compose.yml同级），执行以下命令即可更新：\n```bash\ndocker compose pull\ndocker compose up -d \n```",
+      "excerpt": "进入项目目录下（compose.yml同级），执行以下命令即可更新：",
+      "id": "dashboard更新"
+    },
+    {
+      "level": 2,
+      "heading": "AGENT配置",
+      "content": "在dashboard右上角复制安装命令，**注意**手动修改参数中的8008端口为443（未修改Agent对接地址时），并将TLS改为True（未修改配置文件中的TLS设置时）。",
+      "excerpt": "在dashboard右上角复制安装命令，注意手动修改参数中的8008端口为443（未修改Agent对接地址时），并将TLS改为True（未修改配置文件中的TLS设置时）。",
+      "id": "agent配置"
+    }
+  ]
+}

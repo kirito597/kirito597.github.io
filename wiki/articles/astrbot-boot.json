@@ -1,0 +1,83 @@
+{
+  "id": "astrbot-boot",
+  "title": "快速启动AstrBot及NapCatQQ脚本",
+  "description": "一个AstrBot在Termux容器部署时快速启动AstrBot及NapCatQQ脚本",
+  "published": "2025-08-30T00:00:00.000Z",
+  "url": "https://kirito597.github.io/posts/astrbot-boot/",
+  "jsonUrl": "https://kirito597.github.io/wiki/articles/astrbot-boot.json",
+  "markdownUrl": "https://kirito597.github.io/wiki/articles/astrbot-boot.md",
+  "category": "资源推荐",
+  "tags": [
+    "分享"
+  ],
+  "headings": [
+    "第一步：创建管理脚本",
+    "第二步：复制粘贴内容",
+    "第三步：保存文件",
+    "第四步：给脚本添加执行权限",
+    "第五步：使用脚本管理机器人",
+    "使用示例流程：",
+    "结束提示"
+  ],
+  "excerpt": "一个AstrBot在Termux容器部署时快速启动AstrBot及NapCatQQ脚本",
+  "characterCount": 444,
+  "content": "一个AstrBot在Termux容器部署时快速启动AstrBot及NapCatQQ脚本\n\n## 第一步：创建管理脚本\n\n```bash\n# 创建脚本文件\nnano ~/bot-manager.sh\n```\n\n## 第二步：复制粘贴内容\n\n将以下内容完整复制粘贴到 nano 编辑器中：\n\n```bash\n#!/bin/bash\n\ncase \"$1\" in\n    start)\n        echo \"启动机器人服务...\"\n        screen -dmS napcat bash -c 'proot-distro login napcat -- bash -c \"xvfb-run -a qq --no-sandbox\"'\n        screen -dmS astrobot bash -c 'proot-distro login ubuntu -- bash -c \"cd AstrBot && uv run main.py\"'\n        echo \"启动完成！\"\n        ;;\n    stop)\n        echo \"停止机器人服务...\"\n        screen -S napcat -X quit 2>/dev/null\n        screen -S astrobot -X quit 2>/dev/null\n        echo \"已停止\"\n        ;;\n    restart)\n        $0 stop\n        sleep 3\n        $0 start\n        ;;\n    status)\n        echo \"当前运行状态：\"\n        screen -ls\n        ;;\n    napcat)\n        screen -r napcat\n        ;;\n    astrobot)\n        screen -r astrobot\n        ;;\n    *)\n        echo \"使用方法: $0 {start|stop|restart|status|napcat|astrobot}\"\n        echo \"  start    - 启动所有服务\"\n        echo \"  stop     - 停止所有服务\"\n        echo \"  restart  - 重启所有服务\"\n        echo \"  status   - 查看状态\"\n        echo \"  napcat   - 连接到 NapCat\"\n        echo \"  astrobot - 连接到 AstrBot\"\n        exit 1\n        ;;\nesac\n```\n\n## 第三步：保存文件\n\n按顺序按键：\n\n```\nCtrl + X → Y → Enter\n```\n\n## 第四步：给脚本添加执行权限\n\n```bash\nchmod +x ~/bot-manager.sh\n```\n\n## 第五步：使用脚本管理机器人\n\n启动所有服务：\n\n```bash\n./bot-manager.sh start\n```\n\n停止所有服务：\n\n```bash\n./bot-manager.sh stop\n```\n\n查看运行状态：\n\n```bash\n./bot-manager.sh status\n```\n\n重启所有服务：\n\n```bash\n./bot-manager.sh restart\n```\n\n连接到 NapCat 控制台：\n\n```bash\n./bot-manager.sh napcat\n```\n\n（要退出控制台，按 Ctrl + A 然后按 D）\n\n连接到 AstrBot 控制台：\n\n```bash\n./bot-manager.sh astrobot\n```\n\n（要退出控制台，按 Ctrl + A 然后按 D）\n\n查看帮助信息：\n\n```bash\n./bot-manager.sh\n```\n\n或者\n\n```bash\n./bot-manager.sh help\n```\n\n## 使用示例流程：\n\n1. 第一次启动：\n   ```bash\n   ./bot-manager.sh start\n   ```\n2. 检查是否正常运行：\n   ```bash\n   ./bot-manager.sh status\n   ```\n3. 查看 NapCat 日志：\n   ```bash\n   ./bot-manager.sh napcat\n   # 看完后按 Ctrl+A, 然后按 D 退出\n   ```\n4. 停止服务：\n   ```bash\n   ./bot-manager.sh stop\n   ```\n## 结束提示\n这样就只需要记住一个脚本文件和几个简单的命令参数，非常方便管理！\n\n在linux一件脚本下的启动命令\n1. 基础持续启动（指定QQ）：输入命令后，程序后台持续运行，断开终端也不受影响\n```\nnapcat start 你的QQ号\n```\n\n​\n2. 配置开机自启（彻底无忧，长期运行必配）：配置后服务器重启也会自动启动NapCatQQ\n```\nnapcat startup 你的QQ号\n```",
+  "sections": [
+    {
+      "level": 0,
+      "heading": "快速启动AstrBot及NapCatQQ脚本",
+      "content": "一个AstrBot在Termux容器部署时快速启动AstrBot及NapCatQQ脚本",
+      "excerpt": "一个AstrBot在Termux容器部署时快速启动AstrBot及NapCatQQ脚本",
+      "id": "快速启动astrbot及napcatqq脚本"
+    },
+    {
+      "level": 2,
+      "heading": "第一步：创建管理脚本",
+      "content": "```bash\n# 创建脚本文件\nnano ~/bot-manager.sh\n```",
+      "excerpt": "",
+      "id": "第一步创建管理脚本"
+    },
+    {
+      "level": 2,
+      "heading": "第二步：复制粘贴内容",
+      "content": "将以下内容完整复制粘贴到 nano 编辑器中：\n\n```bash\n#!/bin/bash\n\ncase \"$1\" in\n    start)\n        echo \"启动机器人服务...\"\n        screen -dmS napcat bash -c 'proot-distro login napcat -- bash -c \"xvfb-run -a qq --no-sandbox\"'\n        screen -dmS astrobot bash -c 'proot-distro login ubuntu -- bash -c \"cd AstrBot && uv run main.py\"'\n        echo \"启动完成！\"\n        ;;\n    stop)\n        echo \"停止机器人服务...\"\n        screen -S napcat -X quit 2>/dev/null\n        screen -S astrobot -X quit 2>/dev/null\n        echo \"已停止\"\n        ;;\n    restart)\n        $0 stop\n        sleep 3\n        $0 start\n        ;;\n    status)\n        echo \"当前运行状态：\"\n        screen -ls\n        ;;\n    napcat)\n        screen -r napcat\n        ;;\n    astrobot)\n        screen -r astrobot\n        ;;\n    *)\n        echo \"使用方法: $0 {start|stop|restart|status|napcat|astrobot}\"\n        echo \"  start    - 启动所有服务\"\n        echo \"  stop     - 停止所有服务\"\n        echo \"  restart  - 重启所有服务\"\n        echo \"  status   - 查看状态\"\n        echo \"  napcat   - 连接到 NapCat\"\n        echo \"  astrobot - 连接到 AstrBot\"\n        exit 1\n        ;;\nesac\n```",
+      "excerpt": "将以下内容完整复制粘贴到 nano 编辑器中：",
+      "id": "第二步复制粘贴内容"
+    },
+    {
+      "level": 2,
+      "heading": "第三步：保存文件",
+      "content": "按顺序按键：\n\n```\nCtrl + X → Y → Enter\n```",
+      "excerpt": "按顺序按键：",
+      "id": "第三步保存文件"
+    },
+    {
+      "level": 2,
+      "heading": "第四步：给脚本添加执行权限",
+      "content": "```bash\nchmod +x ~/bot-manager.sh\n```",
+      "excerpt": "",
+      "id": "第四步给脚本添加执行权限"
+    },
+    {
+      "level": 2,
+      "heading": "第五步：使用脚本管理机器人",
+      "content": "启动所有服务：\n\n```bash\n./bot-manager.sh start\n```\n\n停止所有服务：\n\n```bash\n./bot-manager.sh stop\n```\n\n查看运行状态：\n\n```bash\n./bot-manager.sh status\n```\n\n重启所有服务：\n\n```bash\n./bot-manager.sh restart\n```\n\n连接到 NapCat 控制台：\n\n```bash\n./bot-manager.sh napcat\n```\n\n（要退出控制台，按 Ctrl + A 然后按 D）\n\n连接到 AstrBot 控制台：\n\n```bash\n./bot-manager.sh astrobot\n```\n\n（要退出控制台，按 Ctrl + A 然后按 D）\n\n查看帮助信息：\n\n```bash\n./bot-manager.sh\n```\n\n或者\n\n```bash\n./bot-manager.sh help\n```",
+      "excerpt": "启动所有服务： 停止所有服务： 查看运行状态： 重启所有服务： 连接到 NapCat 控制台： （要退出控制台，按 Ctrl + A 然后按 D） 连接到 AstrBot 控制台： （要退出控制台，按 Ctrl + A 然后按 D） 查看帮助信息： 或者",
+      "id": "第五步使用脚本管理机器人"
+    },
+    {
+      "level": 2,
+      "heading": "使用示例流程：",
+      "content": "1. 第一次启动：\n   ```bash\n   ./bot-manager.sh start\n   ```\n2. 检查是否正常运行：\n   ```bash\n   ./bot-manager.sh status\n   ```\n3. 查看 NapCat 日志：\n   ```bash\n   ./bot-manager.sh napcat\n   # 看完后按 Ctrl+A, 然后按 D 退出\n   ```\n4. 停止服务：\n   ```bash\n   ./bot-manager.sh stop\n   ```",
+      "excerpt": "第一次启动： 检查是否正常运行： 查看 NapCat 日志： 停止服务：",
+      "id": "使用示例流程"
+    },
+    {
+      "level": 2,
+      "heading": "结束提示",
+      "content": "这样就只需要记住一个脚本文件和几个简单的命令参数，非常方便管理！\n\n在linux一件脚本下的启动命令\n1. 基础持续启动（指定QQ）：输入命令后，程序后台持续运行，断开终端也不受影响\n```\nnapcat start 你的QQ号\n```\n\n​\n2. 配置开机自启（彻底无忧，长期运行必配）：配置后服务器重启也会自动启动NapCatQQ\n```\nnapcat startup 你的QQ号\n```",
+      "excerpt": "这样就只需要记住一个脚本文件和几个简单的命令参数，非常方便管理！ 在linux一件脚本下的启动命令 基础持续启动（指定QQ）：输入命令后，程序后台持续运行，断开终端也不受影响 ​ 配置开机自启（彻底无忧，长期运行必配）：配置后服务器重启也会自动启动NapCatQQ",
+      "id": "结束提示"
+    }
+  ]
+}

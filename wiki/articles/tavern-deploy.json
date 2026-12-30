@@ -1,0 +1,29 @@
+{
+  "id": "tavern-deploy",
+  "title": "VPS快速部署酒馆（SillyTavern）教程",
+  "description": "使用宝塔面板和Docker在VPS上一键部署SillyTavern酒馆，支持国内外节点，附带基础认证配置。",
+  "published": "2026-09-06T00:00:00.000Z",
+  "updated": "2026-09-06T00:00:00.000Z",
+  "url": "https://kirito597.github.io/posts/tavern-deploy/",
+  "jsonUrl": "https://kirito597.github.io/wiki/articles/tavern-deploy.json",
+  "markdownUrl": "https://kirito597.github.io/wiki/articles/tavern-deploy.md",
+  "category": "部署教程",
+  "tags": [
+    "部署",
+    "教程",
+    "Docker"
+  ],
+  "headings": [],
+  "excerpt": "使用宝塔面板和Docker在VPS上一键部署SillyTavern酒馆，支持国内外节点，附带基础认证配置。",
+  "characterCount": 308,
+  "content": "VPS快速部署酒馆（SillyTavern）教程\n\n面板推荐使用宝塔面板。\n\n1. 新建目录 sillytavern\n\n```bash\nmkdir sillytavern\ncd sillytavern\n```\n\n2. 在文件夹内新建 docker-compose.yml 文件\n\n文件内容如下（请根据服务器位置选择对应的镜像）：\n\n推荐海外节点：\n\n```yaml\nversion: \"3.9\"\n\nservices:\n  sillytavern:\n    image: ghcr.io/sillytavern/sillytavern:latest\n    container_name: sillytavern\n    environment:\n      - SILLYTAVERN_WHITELISTMODE=false    # ❗关闭IP白名单，避免换IP被封\n      - SILLYTAVERN_BASICAUTHMODE=true     # 🔐 启用基础认证\n      - SILLYTAVERN_BASICAUTHUSER_USERNAME=admin # 你的用户名\n      - SILLYTAVERN_BASICAUTHUSER_PASSWORD=admin # 你的密码（请及时修改）\n      - TZ=Asia/Shanghai\n    ports:\n      - \"8000:8000\"                         # 本地访问端口\n    volumes:\n      - ./config:/home/node/app/config\n      - ./data:/home/node/app/data\n      - ./plugins:/home/node/app/plugins\n      - ./extensions:/home/node/app/public/scripts/extensions/third-party\n    restart: unless-stopped\n```\n\n推荐国内节点：\n\n```yaml\nversion: \"3.9\"\n\nservices:\n  sillytavern:\n    image: docker.1ms.run/goolashe/sillytavern:stable\n    container_name: sillytavern\n    environment:\n      - SILLYTAVERN_WHITELISTMODE=false    # ❗关闭IP白名单，避免换IP被封\n      - SILLYTAVERN_BASICAUTHMODE=true     # 🔐 启用基础认证\n      - SILLYTAVERN_BASICAUTHUSER_USERNAME=admin # 你的用户名\n      - SILLYTAVERN_BASICAUTHUSER_PASSWORD=admin # 你的密码（请及时修改）\n      - TZ=Asia/Shanghai\n    ports:\n      - \"8000:8000\"                         # 本地访问端口\n    volumes:\n      - ./config:/home/node/app/config\n      - ./data:/home/node/app/data\n      - ./plugins:/home/node/app/plugins\n      - ./extensions:/home/node/app/public/scripts/extensions/third-party\n    restart: unless-stopped\n```\n\n默认账户 admin，密码 admin，请注意及时修改！\n\n3. 启动容器\n\n在 sillytavern 目录下运行：\n\n```bash\ndocker compose up -d\n```\n\n4. 访问酒馆\n\n打开浏览器，访问 http://<你的服务器IP>:8000，输入设定的用户名和密码，即可进入酒馆。\n\n参考\n\n官方开源地址：[https://github.com/SillyTavern/SillyTavern](https://github.com/SillyTavern/SillyTavern)\n\n---\n\n互联网创作，仅供个人使用，如有侵权，请联系删除",
+  "sections": [
+    {
+      "level": 0,
+      "heading": "VPS快速部署酒馆（SillyTavern）教程",
+      "content": "VPS快速部署酒馆（SillyTavern）教程\n\n面板推荐使用宝塔面板。\n\n1. 新建目录 sillytavern\n\n```bash\nmkdir sillytavern\ncd sillytavern\n```\n\n2. 在文件夹内新建 docker-compose.yml 文件\n\n文件内容如下（请根据服务器位置选择对应的镜像）：\n\n推荐海外节点：\n\n```yaml\nversion: \"3.9\"\n\nservices:\n  sillytavern:\n    image: ghcr.io/sillytavern/sillytavern:latest\n    container_name: sillytavern\n    environment:\n      - SILLYTAVERN_WHITELISTMODE=false    # ❗关闭IP白名单，避免换IP被封\n      - SILLYTAVERN_BASICAUTHMODE=true     # 🔐 启用基础认证\n      - SILLYTAVERN_BASICAUTHUSER_USERNAME=admin # 你的用户名\n      - SILLYTAVERN_BASICAUTHUSER_PASSWORD=admin # 你的密码（请及时修改）\n      - TZ=Asia/Shanghai\n    ports:\n      - \"8000:8000\"                         # 本地访问端口\n    volumes:\n      - ./config:/home/node/app/config\n      - ./data:/home/node/app/data\n      - ./plugins:/home/node/app/plugins\n      - ./extensions:/home/node/app/public/scripts/extensions/third-party\n    restart: unless-stopped\n```\n\n推荐国内节点：\n\n```yaml\nversion: \"3.9\"\n\nservices:\n  sillytavern:\n    image: docker.1ms.run/goolashe/sillytavern:stable\n    container_name: sillytavern\n    environment:\n      - SILLYTAVERN_WHITELISTMODE=false    # ❗关闭IP白名单，避免换IP被封\n      - SILLYTAVERN_BASICAUTHMODE=true     # 🔐 启用基础认证\n      - SILLYTAVERN_BASICAUTHUSER_USERNAME=admin # 你的用户名\n      - SILLYTAVERN_BASICAUTHUSER_PASSWORD=admin # 你的密码（请及时修改）\n      - TZ=Asia/Shanghai\n    ports:\n      - \"8000:8000\"                         # 本地访问端口\n    volumes:\n      - ./config:/home/node/app/config\n      - ./data:/home/node/app/data\n      - ./plugins:/home/node/app/plugins\n      - ./extensions:/home/node/app/public/scripts/extensions/third-party\n    restart: unless-stopped\n```\n\n默认账户 admin，密码 admin，请注意及时修改！\n\n3. 启动容器\n\n在 sillytavern 目录下运行：\n\n```bash\ndocker compose up -d\n```\n\n4. 访问酒馆\n\n打开浏览器，访问 http://<你的服务器IP>:8000，输入设定的用户名和密码，即可进入酒馆。\n\n参考\n\n官方开源地址：[https://github.com/SillyTavern/SillyTavern](https://github.com/SillyTavern/SillyTavern)\n\n---\n\n互联网创作，仅供个人使用，如有侵权，请联系删除",
+      "excerpt": "VPS快速部署酒馆（SillyTavern）教程 面板推荐使用宝塔面板。 新建目录 sillytavern 在文件夹内新建 docker-compose.yml 文件 文件内容如下（请根据服务器位置选择对应的镜像）： 推荐海外节点： 推荐国内节点： 默认账户 admin，密码 admin，请注意及时修改！ 启动容器 在 sillytavern 目录下运行： 访问酒馆 打开浏览器，访问 http:// :8000，输入设定的用户名和密码，即可进入酒馆。 参考 官方开源地址：https://github.com/SillyTavern/SillyTavern --- 互联网创作，仅供个人使用，如有侵权，请联系删除",
+      "id": "vps快速部署酒馆sillytavern教程"
+    }
+  ]
+}

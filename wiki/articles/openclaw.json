@@ -1,0 +1,431 @@
+{
+  "id": "openclaw",
+  "title": "超详细！OpenClaw 本地部署保姆级实战教学",
+  "description": "本文详细讲解 OpenClaw AI 助手框架在 Windows、macOS、Linux 下的本地部署、配置、常用命令与故障排除方法。",
+  "published": "2026-03-18T00:00:00.000Z",
+  "url": "https://kirito597.github.io/posts/openclaw/",
+  "jsonUrl": "https://kirito597.github.io/wiki/articles/openclaw.json",
+  "markdownUrl": "https://kirito597.github.io/wiki/articles/openclaw.md",
+  "category": "部署教程",
+  "tags": [
+    "OpenClaw",
+    "AI助手",
+    "本地部署",
+    "教程"
+  ],
+  "headings": [
+    "超详细！OpenClaw 本地部署保姆级实战教学",
+    "什么是 OpenClaw？",
+    "版本说明",
+    "基础要求",
+    "Windows 额外要求",
+    "macOS 额外要求",
+    "3.1 安装 WSL2",
+    "3.2 在 WSL2 中安装 Node.js",
+    "3.3 安装 OpenClaw",
+    "3.4 安装 Docker（可选，用于沙箱）",
+    "3.5 遇到问题？",
+    "方法二：Windows PowerShell 一键部署",
+    "4.1 安装 Homebrew（如果未安装）",
+    "方案 A：使用 Homebrew",
+    "方案 B：使用 nvm（推荐）",
+    "4.3 安装 OpenClaw",
+    "4.4 安装 Docker（可选）",
+    "4.5 Xcode Command Line Tools（可选）",
+    "5.1 启动向导",
+    "5.2 配置步骤",
+    "5.3 完成配置",
+    "5.4 快速测试",
+    "6.1 基础命令",
+    "6.2 Gateway 管理",
+    "6.3 配置管理",
+    "6.4 模型管理",
+    "6.5 频道管理",
+    "6.6 配对管理",
+    "6.7 消息发送",
+    "6.8 代理 & 会话 & 技能",
+    "6.9 日志与诊断",
+    "6.10 更新升级",
+    "7.1 定期检查",
+    "7.2 日志管理",
+    "7.3 备份配置",
+    "7.4 更新流程",
+    "7.5 监控告警（可选）",
+    "7.6 清理维护",
+    "8.1 快速诊断",
+    "命令找不到",
+    "Gateway 无法启动",
+    "无 API Key",
+    "频道无响应",
+    "8.3 紧急恢复",
+    "9.1 多代理配置",
+    "9.2 模型主备配置",
+    "9.3 频道配置示例",
+    "10. 常见问题",
+    "云服务器推荐",
+    "资源链接",
+    "✅ 快速参考卡"
+  ],
+  "excerpt": "本文详细讲解 OpenClaw AI 助手框架在 Windows、macOS、Linux 下的本地部署、配置、常用命令与故障排除方法。",
+  "characterCount": 2179,
+  "content": "## 超详细！OpenClaw 本地部署保姆级实战教学\n\n[查看原图 · OpenClaw 部署教程封面](https://img.3181314.xyz/file/博客/1773801117558_2a15dd88234a2dfe31c08fc2fcabb83a.webp)\n\n## 1. 简介\n### 什么是 OpenClaw？\nOpenClaw/Moltbot/Clawdbot 是一个 AI 助手框架，支持：\n- 🤖 多模型支持（MiniMax、Claude、GLM、GPT等）\n- 💬 多平台集成（WhatsApp、Telegram、Discord等）\n- 🛠️ 强大的工具生态（浏览器、文件系统、代码生成等）\n- 🔧 可扩展的技能系统\n\n### 版本说明\n- OpenClaw: 官方名称，最新版本使用的命令\n- Moltbot/Clawdbot: 旧版本命令，部分用户可能仍在使用\n\n本教程以 `openclaw` 为准，clawdbot 用户可将命令替换使用。\n\n## 2. 系统要求\n### 基础要求\n| 项目 | 要求 |\n|------|------|\n| 操作系统 | macOS 10.15+ / Windows 10+ / Linux (Ubuntu 20.04+) |\n| Node.js | >= 22.x (必需) |\n| 内存 | 最低 2GB，推荐 4GB+ |\n| 磁盘空间 | 最低 1GB，推荐 5GB+ |\n| 网络 | 需要访问互联网（API 调用），必须使用代理，否则无法启动 gateway |\n\n### Windows 额外要求\n推荐: WSL2 (Windows Subsystem for Linux 2)\n原因: 原生 Windows 支持不完善，工具兼容性较差\n\n### macOS 额外要求\nXcode Command Line Tools: 可选（仅构建应用时需要）\n\n## 3. Windows 系统安装\n### 方法一：安装 WSL2（推荐）\n#### 3.1 安装 WSL2\n以管理员身份打开 PowerShell：\n```powershell\n# 启用 WSL 功能\ndism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart\n# 启用虚拟机平台\ndism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart\n```\n\n步骤 2：重启电脑\n\n步骤 3：安装 WSL2 内核更新\n下载并安装：[wslstorestorage.blob.core.wslblob/wsl_update_x64.msi](https://wslstorestorage.blob.core.wslblob/wsl_update_x64.msi)\n\n步骤 4：设置 WSL2 为默认\n```powershell\nwsl --set-default-version 2\n```\n\n步骤 5：安装 Ubuntu\n打开 Microsoft Store，搜索 \"Ubuntu 22.04 LTS\"，安装并启动，设置用户名和密码。\n\n#### 3.2 在 WSL2 中安装 Node.js\n```bash\n# 更新包列表\nsudo apt update && sudo apt upgrade -y\n# 安装 curl\nsudo apt install -y curl\n# 安装 Node.js 22.x\ncurl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -\nsudo apt-get install -y nodejs\n# 验证安装\nnode --version\nnpm --version\n```\n\n#### 3.3 安装 OpenClaw\n```bash\ncurl -fsSL https://openclaw.ai/install.sh | bash\n\n# 验证安装\nopenclaw --version\n\n# 如果命令找不到，添加到 PATH\necho 'export PATH=\"$PATH:/usr/local/bin\"' >> ~/.bashrc\nsource ~/.bashrc\n```\n\n#### 3.4 安装 Docker（可选，用于沙箱）\n```bash\n# 在 WSL2 中安装 Docker\ncurl -fsSL https://get.docker.com | sudo sh\n\n# 添加当前用户到 docker 组\nsudo usermod -aG docker $USER\n\n# 启动 Docker 服务\nsudo service docker start\n\n# 验证\ndocker --version\n```\n\n#### 3.5 遇到问题？\n- 方案 A：使用 Docker Desktop\n- 方案 B：使用虚拟机安装 Ubuntu 22.04\n\n### 方法二：Windows PowerShell 一键部署\n```powershell\niwr -useb https://openclaw.ai/install.ps1 | iex\n```\n\n## 4. Mac 系统安装\n### 4.1 安装 Homebrew（如果未安装）\n```bash\n/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\"\nbrew --version\n```\n\n### 4.2 安装 Node.js 22.x\n#### 方案 A：使用 Homebrew\n```bash\nbrew install node@22\necho 'export PATH=\"/usr/local/opt/node@22/bin:$PATH\"' >> ~/.zshrc\nsource ~/.zshrc\nnode --version\n```\n\n#### 方案 B：使用 nvm（推荐）\n```bash\ncurl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash\nsource ~/.zshrc\nnvm install 22\nnvm use 22\nnode --version\n```\n\n### 4.3 安装 OpenClaw\n```bash\ncurl -fsSL https://openclaw.ai/install.sh | bash\nopenclaw --version\n\n# 找不到命令时添加 PATH\necho 'export PATH=\"$PATH:/usr/local/bin\"' >> ~/.zshrc\nsource ~/.zshrc\n```\n\n或使用 npm：\n```bash\nnpm install -g openclaw@latest\nopenclaw --version\n```\n\n或使用 pnpm：\n```bash\nnpm install -g pnpm\npnpm add -g openclaw@latest\nopenclaw --version\n```\n\n### 4.4 安装 Docker（可选）\n下载地址：[https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/)\n\n### 4.5 Xcode Command Line Tools（可选）\n```bash\nxcode-select --install\nxcode-select -p\n```\n\n## 5. 首次配置向导\n### 5.1 启动向导\n```bash\nopenclaw onboard\n```\n\n### 5.2 配置步骤\n1. 选择 Gateway mode：Local\n2. 认证选择：Anthropic (API key)\n3. 默认模型：claude-sonnet-4-0\n4. 工作区：~/clawd\n5. 端口：18789，绑定：loopback\n6. 认证：Token\n7. Tailscale：No\n8. 按需配置频道\n9. 安装后台服务\n10. 运行时：Node\n11. 健康检查 & 安装推荐技能\n\n### 5.3 完成配置\n看到 `🎉 OpenClaw 已准备就绪！` 即完成。\n\n### 5.4 快速测试\n```bash\nopenclaw status\nopenclaw message send --target +15555550123 --message \"Hello from Moltbot!\"\nopenclaw logs --follow\n```\n\n## 6. 常用指令大全\n### 6.1 基础命令\n```bash\nopenclaw --version\nopenclaw --help\nopenclaw status\nopenclaw status --all\nopenclaw status --deep\n```\n\n### 6.2 Gateway 管理\n```bash\nopenclaw gateway start\nopenclaw gateway stop\nopenclaw gateway restart\nopenclaw gateway status\nopenclaw gateway config\n```\n\n### 6.3 配置管理\n```bash\nopenclaw configure\nopenclaw config get\nopenclaw config set gateway.port 18789\nopenclaw config unset gateway.port\n```\n\n### 6.4 模型管理\n```bash\nopenclaw models list\nopenclaw models set anthropic/claude-sonnet-4-0\nopenclaw models probe <model-name>\n```\n\n### 6.5 频道管理\n```bash\nopenclaw channels login\nopenclaw channels logout\nopenclaw channels status\n```\n\n### 6.6 配对管理\n```bash\nopenclaw pairing list whatsapp\nopenclaw pairing approve whatsapp <code>\n```\n\n### 6.7 消息发送\n```bash\nopenclaw message send --target +15555550123 --message \"Hello!\"\n```\n\n### 6.8 代理 & 会话 & 技能\n```bash\nopenclaw agents list\nopenclaw sessions list\nopenclaw skills list\n```\n\n### 6.9 日志与诊断\n```bash\nopenclaw logs --follow\nopenclaw health\nopenclaw doctor\nopenclaw doctor --fix\n```\n\n### 6.10 更新升级\n```bash\ncurl -fsSL https://openclaw.ai/install.sh | bash\n```\n\n## 7. 日常维护\n### 7.1 定期检查\n```bash\nopenclaw status\nopenclaw health\nopenclaw doctor\n```\n\n### 7.2 日志管理\n```bash\nopenclaw logs --follow\nopenclaw logs --limit 1000 | grep -i \"error\\|failed\"\n```\n\n### 7.3 备份配置\n```bash\ncp ~/.openclaw/openclaw.json ~/.openclaw/openclaw.json.backup.$(date +%Y%m%d)\ntar -czvf ~/backups/clawd-backup.$(date +%Y%m%d).tar.gz ~/clawd/\n```\n\n### 7.4 更新流程\n```bash\nopenclaw gateway stop\ncurl -fsSL https://openclaw.ai/install.sh | bash\nopenclaw doctor\nopenclaw gateway start\nopenclaw status\n```\n\n### 7.5 监控告警（可选）\n```bash\ncat > ~/clawd/monitor.sh << 'EOF'\n#!/bin/bash\necho \"=== $(date) ===\"\nopenclaw status\nopenclaw health\nopenclaw logs --limit 100 | grep -i error | tail -5\nif ! openclaw gateway status | grep -q \"running\"; then\n  echo \"⚠️ Gateway 未运行，尝试重启...\"\n  openclaw gateway restart\nfi\nEOF\nchmod +x ~/clawd/monitor.sh\n```\n\n定时任务：\n```bash\n0 * * * * ~/clawd/monitor.sh >> ~/clawd/monitor.log 2>&1\n```\n\n### 7.6 清理维护\n```bash\nfind /tmp/moltbot -name \"openclaw-*.log\" -mtime +7 -delete\nrm -rf ~/.openclaw/tmp/*\n```\n\n## 8. 故障排除\n### 8.1 快速诊断\n```bash\nopenclaw status --all\nopenclaw logs --follow\nopenclaw doctor\nopenclaw doctor --fix\n```\n\n### 8.2 常见问题\n#### 命令找不到\n```bash\nnpm list -g --depth=0 | grep openclaw\necho 'export PATH=\"$PATH:/usr/local/bin\"' >> ~/.zshrc\nsource ~/.zshrc\n```\n\n#### Gateway 无法启动\n```bash\nopenclaw gateway --verbose\nlsof -i :18789\n```\n\n#### 无 API Key\n```bash\nopenclaw configure\nexport ANTHROPIC_API_KEY=\"sk-ant-api03-...\"\n```\n\n#### 频道无响应\n```bash\nopenclaw channels status --probe\n```\n\n### 8.3 紧急恢复\n```bash\nopenclaw gateway stop\ncp ~/.clawdbot/clawdbot.json ~/.openclaw/openclaw.json.emergency\nopenclaw setup --reset config\nopenclaw onboard\n```\n\n## 9. 进阶配置\n### 9.1 多代理配置\n```json\n{\n  \"agents\": {\n    \"list\": [\n      {\n        \"id\": \"main\",\n        \"name\": \"主助手\",\n        \"workspace\": \"~/clawd\",\n        \"default\": true,\n        \"model\": {\n          \"primary\": \"minimax/MiniMax-M2.1\",\n          \"fallbacks\": [\"glm-4\"]\n        }\n      }\n    ]\n  }\n}\n```\n\n### 9.2 模型主备配置\n```json\n{\n  \"agents\": {\n    \"defaults\": {\n      \"model\": {\n        \"primary\": \"minimax/MiniMax-M2.1\",\n        \"fallbacks\": [\n          \"anthropic/claude-sonnet-4-0\",\n          \"glm-4\",\n          \"openai/gpt-4o\"\n        ]\n      }\n    }\n  }\n}\n```\n\n### 9.3 频道配置示例\n```json\n{\n  \"channels\": {\n    \"whatsapp\": {\n      \"dmPolicy\": \"pairing\",\n      \"allowFrom\": [\"+15555550123\"]\n    }\n  }\n}\n```\n\n## 10. 常见问题\n- **内存**：最低 2GB，推荐 4GB+\n- **支持模型**：Anthropic、OpenAI、MiniMax、GLM、Moonshot\n- **切换模型**：`openclaw models set minimax/MiniMax-M2.1`\n- **支持平台**：WhatsApp、Telegram、Discord 等\n\n## 云服务器推荐\n- 腾讯云：[https://curl.qcloud.com/52zSMIJx](https://curl.qcloud.com/52zSMIJx)\n- 阿里云：[https://www.aliyun.com/activity/ecs/clawdbot](https://www.aliyun.com/activity/ecs/clawdbot)\n- 小免云（推荐）\n[https://www.moebun.com/aff/CPMKQYVR](https://www.moebun.com/aff/CPMKQYVR)\n超便宜服务器\n-小免云介绍\n[小免云介绍](https://www.3181314.xyz/21-%E5%AE%9E%E6%B5%8B%E6%8E%A8%E8%8D%90%E5%85%8D%E8%B4%B9%E8%99%9A%E6%8B%9F%E4%B8%BB%E6%9C%BA%E8%B6%85%E4%BE%BF%E5%AE%9C%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%BB%BA%E7%AB%99%E6%B5%8B%E8%AF%95%E5%BF%85%E5%A4%87/)\n\n\n## 资源链接\n- 官方文档：[docs.openclaw.ai](https://docs.openclaw.ai)\n- GitHub：[https://github.com/openclaw/openclaw](https://github.com/openclaw/openclaw)\n\n## ✅ 快速参考卡\n```bash\n# 日常\nopenclaw status\nopenclaw health\nopenclaw logs --follow\n\n# 配置\nopenclaw configure\n\n# Gateway\nopenclaw gateway start\nopenclaw gateway restart\n\n# 修复\nopenclaw doctor\nopenclaw doctor --fix\n```",
+  "sections": [
+    {
+      "level": 2,
+      "heading": "超详细！OpenClaw 本地部署保姆级实战教学",
+      "content": "[查看原图 · OpenClaw 部署教程封面](https://img.3181314.xyz/file/博客/1773801117558_2a15dd88234a2dfe31c08fc2fcabb83a.webp)",
+      "excerpt": "查看原图 · OpenClaw 部署教程封面",
+      "id": "超详细openclaw-本地部署保姆级实战教学"
+    },
+    {
+      "level": 3,
+      "heading": "什么是 OpenClaw？",
+      "content": "OpenClaw/Moltbot/Clawdbot 是一个 AI 助手框架，支持：\n- 🤖 多模型支持（MiniMax、Claude、GLM、GPT等）\n- 💬 多平台集成（WhatsApp、Telegram、Discord等）\n- 🛠️ 强大的工具生态（浏览器、文件系统、代码生成等）\n- 🔧 可扩展的技能系统",
+      "excerpt": "OpenClaw/Moltbot/Clawdbot 是一个 AI 助手框架，支持： 🤖 多模型支持（MiniMax、Claude、GLM、GPT等） 💬 多平台集成（WhatsApp、Telegram、Discord等） 🛠️ 强大的工具生态（浏览器、文件系统、代码生成等） 🔧 可扩展的技能系统",
+      "id": "什么是-openclaw"
+    },
+    {
+      "level": 3,
+      "heading": "版本说明",
+      "content": "- OpenClaw: 官方名称，最新版本使用的命令\n- Moltbot/Clawdbot: 旧版本命令，部分用户可能仍在使用\n\n本教程以 `openclaw` 为准，clawdbot 用户可将命令替换使用。",
+      "excerpt": "OpenClaw: 官方名称，最新版本使用的命令 Moltbot/Clawdbot: 旧版本命令，部分用户可能仍在使用 本教程以 openclaw 为准，clawdbot 用户可将命令替换使用。",
+      "id": "版本说明"
+    },
+    {
+      "level": 3,
+      "heading": "基础要求",
+      "content": "| 项目 | 要求 |\n|------|------|\n| 操作系统 | macOS 10.15+ / Windows 10+ / Linux (Ubuntu 20.04+) |\n| Node.js | >= 22.x (必需) |\n| 内存 | 最低 2GB，推荐 4GB+ |\n| 磁盘空间 | 最低 1GB，推荐 5GB+ |\n| 网络 | 需要访问互联网（API 调用），必须使用代理，否则无法启动 gateway |",
+      "excerpt": "| 项目 | 要求 | |------|------| | 操作系统 | macOS 10.15+ / Windows 10+ / Linux (Ubuntu 20.04+) | | Node.js | >= 22.x (必需) | | 内存 | 最低 2GB，推荐 4GB+ | | 磁盘空间 | 最低 1GB，推荐 5GB+ | | 网络 | 需要访问互联网（API 调用），必须使用代理，否则无法启动 gateway |",
+      "id": "基础要求"
+    },
+    {
+      "level": 3,
+      "heading": "Windows 额外要求",
+      "content": "推荐: WSL2 (Windows Subsystem for Linux 2)\n原因: 原生 Windows 支持不完善，工具兼容性较差",
+      "excerpt": "推荐: WSL2 (Windows Subsystem for Linux 2) 原因: 原生 Windows 支持不完善，工具兼容性较差",
+      "id": "windows-额外要求"
+    },
+    {
+      "level": 3,
+      "heading": "macOS 额外要求",
+      "content": "Xcode Command Line Tools: 可选（仅构建应用时需要）",
+      "excerpt": "Xcode Command Line Tools: 可选（仅构建应用时需要）",
+      "id": "macos-额外要求"
+    },
+    {
+      "level": 4,
+      "heading": "3.1 安装 WSL2",
+      "content": "以管理员身份打开 PowerShell：\n```powershell\n# 启用 WSL 功能\ndism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart\n# 启用虚拟机平台\ndism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart\n```\n\n步骤 2：重启电脑\n\n步骤 3：安装 WSL2 内核更新\n下载并安装：[wslstorestorage.blob.core.wslblob/wsl_update_x64.msi](https://wslstorestorage.blob.core.wslblob/wsl_update_x64.msi)\n\n步骤 4：设置 WSL2 为默认\n```powershell\nwsl --set-default-version 2\n```\n\n步骤 5：安装 Ubuntu\n打开 Microsoft Store，搜索 \"Ubuntu 22.04 LTS\"，安装并启动，设置用户名和密码。",
+      "excerpt": "以管理员身份打开 PowerShell： 步骤 2：重启电脑 步骤 3：安装 WSL2 内核更新 下载并安装：wslstorestorage.blob.core.wslblob/wslupdatex64.msi 步骤 4：设置 WSL2 为默认 步骤 5：安装 Ubuntu 打开 Microsoft Store，搜索 \"Ubuntu 22.04 LTS\"，安装并启动，设置用户名和密码。",
+      "id": "31-安装-wsl2"
+    },
+    {
+      "level": 4,
+      "heading": "3.2 在 WSL2 中安装 Node.js",
+      "content": "```bash\n# 更新包列表\nsudo apt update && sudo apt upgrade -y\n# 安装 curl\nsudo apt install -y curl\n# 安装 Node.js 22.x\ncurl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -\nsudo apt-get install -y nodejs\n# 验证安装\nnode --version\nnpm --version\n```",
+      "excerpt": "",
+      "id": "32-在-wsl2-中安装-nodejs"
+    },
+    {
+      "level": 4,
+      "heading": "3.3 安装 OpenClaw",
+      "content": "```bash\ncurl -fsSL https://openclaw.ai/install.sh | bash\n\n# 验证安装\nopenclaw --version\n\n# 如果命令找不到，添加到 PATH\necho 'export PATH=\"$PATH:/usr/local/bin\"' >> ~/.bashrc\nsource ~/.bashrc\n```",
+      "excerpt": "",
+      "id": "33-安装-openclaw"
+    },
+    {
+      "level": 4,
+      "heading": "3.4 安装 Docker（可选，用于沙箱）",
+      "content": "```bash\n# 在 WSL2 中安装 Docker\ncurl -fsSL https://get.docker.com | sudo sh\n\n# 添加当前用户到 docker 组\nsudo usermod -aG docker $USER\n\n# 启动 Docker 服务\nsudo service docker start\n\n# 验证\ndocker --version\n```",
+      "excerpt": "",
+      "id": "34-安装-docker可选用于沙箱"
+    },
+    {
+      "level": 4,
+      "heading": "3.5 遇到问题？",
+      "content": "- 方案 A：使用 Docker Desktop\n- 方案 B：使用虚拟机安装 Ubuntu 22.04",
+      "excerpt": "方案 A：使用 Docker Desktop 方案 B：使用虚拟机安装 Ubuntu 22.04",
+      "id": "35-遇到问题"
+    },
+    {
+      "level": 3,
+      "heading": "方法二：Windows PowerShell 一键部署",
+      "content": "```powershell\niwr -useb https://openclaw.ai/install.ps1 | iex\n```",
+      "excerpt": "",
+      "id": "方法二windows-powershell-一键部署"
+    },
+    {
+      "level": 3,
+      "heading": "4.1 安装 Homebrew（如果未安装）",
+      "content": "```bash\n/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\"\nbrew --version\n```",
+      "excerpt": "",
+      "id": "41-安装-homebrew如果未安装"
+    },
+    {
+      "level": 4,
+      "heading": "方案 A：使用 Homebrew",
+      "content": "```bash\nbrew install node@22\necho 'export PATH=\"/usr/local/opt/node@22/bin:$PATH\"' >> ~/.zshrc\nsource ~/.zshrc\nnode --version\n```",
+      "excerpt": "",
+      "id": "方案-a使用-homebrew"
+    },
+    {
+      "level": 4,
+      "heading": "方案 B：使用 nvm（推荐）",
+      "content": "```bash\ncurl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash\nsource ~/.zshrc\nnvm install 22\nnvm use 22\nnode --version\n```",
+      "excerpt": "",
+      "id": "方案-b使用-nvm推荐"
+    },
+    {
+      "level": 3,
+      "heading": "4.3 安装 OpenClaw",
+      "content": "```bash\ncurl -fsSL https://openclaw.ai/install.sh | bash\nopenclaw --version\n\n# 找不到命令时添加 PATH\necho 'export PATH=\"$PATH:/usr/local/bin\"' >> ~/.zshrc\nsource ~/.zshrc\n```\n\n或使用 npm：\n```bash\nnpm install -g openclaw@latest\nopenclaw --version\n```\n\n或使用 pnpm：\n```bash\nnpm install -g pnpm\npnpm add -g openclaw@latest\nopenclaw --version\n```",
+      "excerpt": "或使用 npm： 或使用 pnpm：",
+      "id": "43-安装-openclaw"
+    },
+    {
+      "level": 3,
+      "heading": "4.4 安装 Docker（可选）",
+      "content": "下载地址：[https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/)",
+      "excerpt": "下载地址：https://www.docker.com/products/docker-desktop/",
+      "id": "44-安装-docker可选"
+    },
+    {
+      "level": 3,
+      "heading": "4.5 Xcode Command Line Tools（可选）",
+      "content": "```bash\nxcode-select --install\nxcode-select -p\n```",
+      "excerpt": "",
+      "id": "45-xcode-command-line-tools可选"
+    },
+    {
+      "level": 3,
+      "heading": "5.1 启动向导",
+      "content": "```bash\nopenclaw onboard\n```",
+      "excerpt": "",
+      "id": "51-启动向导"
+    },
+    {
+      "level": 3,
+      "heading": "5.2 配置步骤",
+      "content": "1. 选择 Gateway mode：Local\n2. 认证选择：Anthropic (API key)\n3. 默认模型：claude-sonnet-4-0\n4. 工作区：~/clawd\n5. 端口：18789，绑定：loopback\n6. 认证：Token\n7. Tailscale：No\n8. 按需配置频道\n9. 安装后台服务\n10. 运行时：Node\n11. 健康检查 & 安装推荐技能",
+      "excerpt": "选择 Gateway mode：Local 认证选择：Anthropic (API key) 默认模型：claude-sonnet-4-0 工作区：/clawd 端口：18789，绑定：loopback 认证：Token Tailscale：No 按需配置频道 安装后台服务 运行时：Node 健康检查 & 安装推荐技能",
+      "id": "52-配置步骤"
+    },
+    {
+      "level": 3,
+      "heading": "5.3 完成配置",
+      "content": "看到 `🎉 OpenClaw 已准备就绪！` 即完成。",
+      "excerpt": "看到 🎉 OpenClaw 已准备就绪！ 即完成。",
+      "id": "53-完成配置"
+    },
+    {
+      "level": 3,
+      "heading": "5.4 快速测试",
+      "content": "```bash\nopenclaw status\nopenclaw message send --target +15555550123 --message \"Hello from Moltbot!\"\nopenclaw logs --follow\n```",
+      "excerpt": "",
+      "id": "54-快速测试"
+    },
+    {
+      "level": 3,
+      "heading": "6.1 基础命令",
+      "content": "```bash\nopenclaw --version\nopenclaw --help\nopenclaw status\nopenclaw status --all\nopenclaw status --deep\n```",
+      "excerpt": "",
+      "id": "61-基础命令"
+    },
+    {
+      "level": 3,
+      "heading": "6.2 Gateway 管理",
+      "content": "```bash\nopenclaw gateway start\nopenclaw gateway stop\nopenclaw gateway restart\nopenclaw gateway status\nopenclaw gateway config\n```",
+      "excerpt": "",
+      "id": "62-gateway-管理"
+    },
+    {
+      "level": 3,
+      "heading": "6.3 配置管理",
+      "content": "```bash\nopenclaw configure\nopenclaw config get\nopenclaw config set gateway.port 18789\nopenclaw config unset gateway.port\n```",
+      "excerpt": "",
+      "id": "63-配置管理"
+    },
+    {
+      "level": 3,
+      "heading": "6.4 模型管理",
+      "content": "```bash\nopenclaw models list\nopenclaw models set anthropic/claude-sonnet-4-0\nopenclaw models probe <model-name>\n```",
+      "excerpt": "",
+      "id": "64-模型管理"
+    },
+    {
+      "level": 3,
+      "heading": "6.5 频道管理",
+      "content": "```bash\nopenclaw channels login\nopenclaw channels logout\nopenclaw channels status\n```",
+      "excerpt": "",
+      "id": "65-频道管理"
+    },
+    {
+      "level": 3,
+      "heading": "6.6 配对管理",
+      "content": "```bash\nopenclaw pairing list whatsapp\nopenclaw pairing approve whatsapp <code>\n```",
+      "excerpt": "",
+      "id": "66-配对管理"
+    },
+    {
+      "level": 3,
+      "heading": "6.7 消息发送",
+      "content": "```bash\nopenclaw message send --target +15555550123 --message \"Hello!\"\n```",
+      "excerpt": "",
+      "id": "67-消息发送"
+    },
+    {
+      "level": 3,
+      "heading": "6.8 代理 & 会话 & 技能",
+      "content": "```bash\nopenclaw agents list\nopenclaw sessions list\nopenclaw skills list\n```",
+      "excerpt": "",
+      "id": "68-代理--会话--技能"
+    },
+    {
+      "level": 3,
+      "heading": "6.9 日志与诊断",
+      "content": "```bash\nopenclaw logs --follow\nopenclaw health\nopenclaw doctor\nopenclaw doctor --fix\n```",
+      "excerpt": "",
+      "id": "69-日志与诊断"
+    },
+    {
+      "level": 3,
+      "heading": "6.10 更新升级",
+      "content": "```bash\ncurl -fsSL https://openclaw.ai/install.sh | bash\n```",
+      "excerpt": "",
+      "id": "610-更新升级"
+    },
+    {
+      "level": 3,
+      "heading": "7.1 定期检查",
+      "content": "```bash\nopenclaw status\nopenclaw health\nopenclaw doctor\n```",
+      "excerpt": "",
+      "id": "71-定期检查"
+    },
+    {
+      "level": 3,
+      "heading": "7.2 日志管理",
+      "content": "```bash\nopenclaw logs --follow\nopenclaw logs --limit 1000 | grep -i \"error\\|failed\"\n```",
+      "excerpt": "",
+      "id": "72-日志管理"
+    },
+    {
+      "level": 3,
+      "heading": "7.3 备份配置",
+      "content": "```bash\ncp ~/.openclaw/openclaw.json ~/.openclaw/openclaw.json.backup.$(date +%Y%m%d)\ntar -czvf ~/backups/clawd-backup.$(date +%Y%m%d).tar.gz ~/clawd/\n```",
+      "excerpt": "",
+      "id": "73-备份配置"
+    },
+    {
+      "level": 3,
+      "heading": "7.4 更新流程",
+      "content": "```bash\nopenclaw gateway stop\ncurl -fsSL https://openclaw.ai/install.sh | bash\nopenclaw doctor\nopenclaw gateway start\nopenclaw status\n```",
+      "excerpt": "",
+      "id": "74-更新流程"
+    },
+    {
+      "level": 3,
+      "heading": "7.5 监控告警（可选）",
+      "content": "```bash\ncat > ~/clawd/monitor.sh << 'EOF'\n#!/bin/bash\necho \"=== $(date) ===\"\nopenclaw status\nopenclaw health\nopenclaw logs --limit 100 | grep -i error | tail -5\nif ! openclaw gateway status | grep -q \"running\"; then\n  echo \"⚠️ Gateway 未运行，尝试重启...\"\n  openclaw gateway restart\nfi\nEOF\nchmod +x ~/clawd/monitor.sh\n```\n\n定时任务：\n```bash\n0 * * * * ~/clawd/monitor.sh >> ~/clawd/monitor.log 2>&1\n```",
+      "excerpt": "定时任务：",
+      "id": "75-监控告警可选"
+    },
+    {
+      "level": 3,
+      "heading": "7.6 清理维护",
+      "content": "```bash\nfind /tmp/moltbot -name \"openclaw-*.log\" -mtime +7 -delete\nrm -rf ~/.openclaw/tmp/*\n```",
+      "excerpt": "",
+      "id": "76-清理维护"
+    },
+    {
+      "level": 3,
+      "heading": "8.1 快速诊断",
+      "content": "```bash\nopenclaw status --all\nopenclaw logs --follow\nopenclaw doctor\nopenclaw doctor --fix\n```",
+      "excerpt": "",
+      "id": "81-快速诊断"
+    },
+    {
+      "level": 4,
+      "heading": "命令找不到",
+      "content": "```bash\nnpm list -g --depth=0 | grep openclaw\necho 'export PATH=\"$PATH:/usr/local/bin\"' >> ~/.zshrc\nsource ~/.zshrc\n```",
+      "excerpt": "",
+      "id": "命令找不到"
+    },
+    {
+      "level": 4,
+      "heading": "Gateway 无法启动",
+      "content": "```bash\nopenclaw gateway --verbose\nlsof -i :18789\n```",
+      "excerpt": "",
+      "id": "gateway-无法启动"
+    },
+    {
+      "level": 4,
+      "heading": "无 API Key",
+      "content": "```bash\nopenclaw configure\nexport ANTHROPIC_API_KEY=\"sk-ant-api03-...\"\n```",
+      "excerpt": "",
+      "id": "无-api-key"
+    },
+    {
+      "level": 4,
+      "heading": "频道无响应",
+      "content": "```bash\nopenclaw channels status --probe\n```",
+      "excerpt": "",
+      "id": "频道无响应"
+    },
+    {
+      "level": 3,
+      "heading": "8.3 紧急恢复",
+      "content": "```bash\nopenclaw gateway stop\ncp ~/.clawdbot/clawdbot.json ~/.openclaw/openclaw.json.emergency\nopenclaw setup --reset config\nopenclaw onboard\n```",
+      "excerpt": "",
+      "id": "83-紧急恢复"
+    },
+    {
+      "level": 3,
+      "heading": "9.1 多代理配置",
+      "content": "```json\n{\n  \"agents\": {\n    \"list\": [\n      {\n        \"id\": \"main\",\n        \"name\": \"主助手\",\n        \"workspace\": \"~/clawd\",\n        \"default\": true,\n        \"model\": {\n          \"primary\": \"minimax/MiniMax-M2.1\",\n          \"fallbacks\": [\"glm-4\"]\n        }\n      }\n    ]\n  }\n}\n```",
+      "excerpt": "",
+      "id": "91-多代理配置"
+    },
+    {
+      "level": 3,
+      "heading": "9.2 模型主备配置",
+      "content": "```json\n{\n  \"agents\": {\n    \"defaults\": {\n      \"model\": {\n        \"primary\": \"minimax/MiniMax-M2.1\",\n        \"fallbacks\": [\n          \"anthropic/claude-sonnet-4-0\",\n          \"glm-4\",\n          \"openai/gpt-4o\"\n        ]\n      }\n    }\n  }\n}\n```",
+      "excerpt": "",
+      "id": "92-模型主备配置"
+    },
+    {
+      "level": 3,
+      "heading": "9.3 频道配置示例",
+      "content": "```json\n{\n  \"channels\": {\n    \"whatsapp\": {\n      \"dmPolicy\": \"pairing\",\n      \"allowFrom\": [\"+15555550123\"]\n    }\n  }\n}\n```",
+      "excerpt": "",
+      "id": "93-频道配置示例"
+    },
+    {
+      "level": 2,
+      "heading": "10. 常见问题",
+      "content": "- **内存**：最低 2GB，推荐 4GB+\n- **支持模型**：Anthropic、OpenAI、MiniMax、GLM、Moonshot\n- **切换模型**：`openclaw models set minimax/MiniMax-M2.1`\n- **支持平台**：WhatsApp、Telegram、Discord 等",
+      "excerpt": "内存：最低 2GB，推荐 4GB+ 支持模型：Anthropic、OpenAI、MiniMax、GLM、Moonshot 切换模型：openclaw models set minimax/MiniMax-M2.1 支持平台：WhatsApp、Telegram、Discord 等",
+      "id": "10-常见问题"
+    },
+    {
+      "level": 2,
+      "heading": "云服务器推荐",
+      "content": "- 腾讯云：[https://curl.qcloud.com/52zSMIJx](https://curl.qcloud.com/52zSMIJx)\n- 阿里云：[https://www.aliyun.com/activity/ecs/clawdbot](https://www.aliyun.com/activity/ecs/clawdbot)\n- 小免云（推荐）\n[https://www.moebun.com/aff/CPMKQYVR](https://www.moebun.com/aff/CPMKQYVR)\n超便宜服务器\n-小免云介绍\n[小免云介绍](https://www.3181314.xyz/21-%E5%AE%9E%E6%B5%8B%E6%8E%A8%E8%8D%90%E5%85%8D%E8%B4%B9%E8%99%9A%E6%8B%9F%E4%B8%BB%E6%9C%BA%E8%B6%85%E4%BE%BF%E5%AE%9C%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%BB%BA%E7%AB%99%E6%B5%8B%E8%AF%95%E5%BF%85%E5%A4%87/)",
+      "excerpt": "腾讯云：https://curl.qcloud.com/52zSMIJx 阿里云：https://www.aliyun.com/activity/ecs/clawdbot 小免云（推荐） https://www.moebun.com/aff/CPMKQYVR 超便宜服务器 -小免云介绍 小免云介绍",
+      "id": "云服务器推荐"
+    },
+    {
+      "level": 2,
+      "heading": "资源链接",
+      "content": "- 官方文档：[docs.openclaw.ai](https://docs.openclaw.ai)\n- GitHub：[https://github.com/openclaw/openclaw](https://github.com/openclaw/openclaw)",
+      "excerpt": "官方文档：docs.openclaw.ai GitHub：https://github.com/openclaw/openclaw",
+      "id": "资源链接"
+    },
+    {
+      "level": 2,
+      "heading": "✅ 快速参考卡",
+      "content": "```bash\n# 日常\nopenclaw status\nopenclaw health\nopenclaw logs --follow\n\n# 配置\nopenclaw configure\n\n# Gateway\nopenclaw gateway start\nopenclaw gateway restart\n\n# 修复\nopenclaw doctor\nopenclaw doctor --fix\n```",
+      "excerpt": "",
+      "id": "-快速参考卡"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "fuwari-guide",
+  "title": "Fuwari & Mizuki 博客模板简易使用指南",
+  "description": "Fuwari & Mizuki 博客模板的使用方法",
+  "published": "2025-01-30T00:00:00.000Z",
+  "url": "https://kirito597.github.io/posts/fuwari-guide/",
+  "jsonUrl": "https://kirito597.github.io/wiki/articles/fuwari-guide.json",
+  "markdownUrl": "https://kirito597.github.io/wiki/articles/fuwari-guide.md",
+  "category": "资源推荐",
+  "tags": [
+    "博客搭建"
+  ],
+  "headings": [
+    "文章前置元数据说明",
+    "文章文件的存放位置",
+    "推荐文章分类",
+    "推荐文章标签",
+    "配置示例",
+    "Mizuki"
+  ],
+  "excerpt": "Fuwari & Mizuki 博客模板的使用方法",
+  "characterCount": 1248,
+  "content": "> 封面图片来源：[来源](https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/208fc754-890d-4adb-9753-2c963332675d/width=2048/01651-1456859105-(colour_1.5),girl,_Blue,yellow,green,cyan,purple,red,pink,_best,8k,UHD,masterpiece,male%20focus,%201boy,gloves,%20ponytail,%20long%20hair,.jpeg)\n\n本博客模板基于 [Astro](https://astro.build/) 构建。本指南中未提及的内容，你可前往 [Astro 官方文档](https://docs.astro.build/) 查阅答案。\n\n## 文章前置元数据说明\n\n```yaml\n---\ntitle: 我的第一篇博客文章\npublished: 2025-01-31\ndescription: 这是我新搭建的 Astro 博客的第一篇文章\nimage: ./cover.jpg\ntags: [分享, 示例标签2]\ncategory: qgxs\ndraft: false\n---\n```\n\n```yaml\n---\ntitle: 111\npublished: 2025-01-31\ndescription: 111\ntags: [\"分享\"]\ncategory: qgxs\ndraft: false\n---\n```\n\n| 配置项        | 说明                                                                                                                                                                                                 |\n|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n| `title`       | 文章标题                                                                                                                                                                                                 |\n| `published`   | 文章发布日期                                                                                                                                                                                                 |\n| `description` | 文章简短描述，将在博客首页展示                                                                                                                                                                                 |\n| `image`       | 文章封面图片路径<br/>1. 以 `http://` 或 `https://` 开头：使用网络图片<br/>2. 以 `/` 开头：引用 `public` 目录下的本地图片<br/>3. 无上述前缀：引用与当前 Markdown 文件同级目录的图片                         |\n| `tags`        | 文章标签                                                                                                                                                                                                 |\n| `category`    | 文章分类                                                                                                                                                                                                 |\n| `draft`       | 文章草稿标识，设为 true 时该文章将不会在博客中展示                                                                                                                                                             |\n\n## 文章文件的存放位置\n\n文章文件需存放至 `src/content/posts/` 目录下。你也可创建子目录，更规范地管理文章及相关资源文件。\n\n```\nsrc/content/posts/\n├── post-1.md\n└── post-2/\n    ├── cover.png\n    └── index.md\n```\n\n## 常用分类与标签推荐\n\n### 推荐文章分类\n分类用于对文章做**大维度归类**常用分类如下：\n- 技术\n- 分享\n- 日常\n- 学习\n\n### 推荐文章标签\n标签用于对文章做**精细化标注**常用标签如下：\n\n#技术 #代码 #网络服务 #生活 #学习 #思考 #分享\n#教程 #工具 #效率 #成长 #读书 #日常\n\n### 配置示例\n配置参考：\n```yaml\n---\ntitle: Astro博客搭建全流程教程\npublished: 2024-01-15\ndescription: 从零开始搭建基于Astro框架的Fuwari博客，包含配置、部署与优化技巧\nimage: ./astro-cover.png\ntags: [技术, 代码, 教程, 工具, 效率]\ncategory: 技术\ndraft: false\n---\n```\n\n## Mizuki\n置顶文章功能\npinned 字段允许您将重要文章置顶到博客列表的顶部。置顶文章将始终显示在普通文章之前，无论其发布日期如何。\n\n使用方法：\n\n```\npinned: true  # 将此文章置顶\npinned: false # 普通文章（默认）\n```\n排序规则：\n\n置顶文章优先显示，按发布日期排序（最新在前）\n普通文章随后显示，按发布日期排序（最新在前）\n文章级评论控制\ncomment 字段允许您单独控制每篇文章评论区的开启与关闭。\n\n使用方法：\n\n```\ncomment: true  # 启用评论（默认）\ncomment: false # 禁用评论\n```\n\n特色页面配置\n\n追番页面： 在 `src/pages/anime.astro` 中编辑动画列表\n\n友链页面： 在 `src/content/spec/friends.md` 中编辑朋友数据\n\n日记页面： 在 `src/pages/diary.astro` 中编辑动态\n\n关于页面： 在 `src/content/spec/about.md` 中编辑内容",
+  "sections": [
+    {
+      "level": 0,
+      "heading": "Fuwari & Mizuki 博客模板简易使用指南",
+      "content": "> 封面图片来源：[来源](https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/208fc754-890d-4adb-9753-2c963332675d/width=2048/01651-1456859105-(colour_1.5),girl,_Blue,yellow,green,cyan,purple,red,pink,_best,8k,UHD,masterpiece,male%20focus,%201boy,gloves,%20ponytail,%20long%20hair,.jpeg)\n\n本博客模板基于 [Astro](https://astro.build/) 构建。本指南中未提及的内容，你可前往 [Astro 官方文档](https://docs.astro.build/) 查阅答案。",
+      "excerpt": "封面图片来源：来源,girl,Blue,yellow,green,cyan,purple,red,pink,best,8k,UHD,masterpiece,male%20focus,%201boy,gloves,%20ponytail,%20long%20hair,.jpeg) 本博客模板基于 Astro 构建。本指南中未提及的内容，你可前往 Astro 官方文档 查阅答案。",
+      "id": "fuwari--mizuki-博客模板简易使用指南"
+    },
+    {
+      "level": 2,
+      "heading": "文章前置元数据说明",
+      "content": "```yaml\n---\ntitle: 我的第一篇博客文章\npublished: 2025-01-31\ndescription: 这是我新搭建的 Astro 博客的第一篇文章\nimage: ./cover.jpg\ntags: [分享, 示例标签2]\ncategory: qgxs\ndraft: false\n---\n```\n\n```yaml\n---\ntitle: 111\npublished: 2025-01-31\ndescription: 111\ntags: [\"分享\"]\ncategory: qgxs\ndraft: false\n---\n```\n\n| 配置项        | 说明                                                                                                                                                                                                 |\n|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n| `title`       | 文章标题                                                                                                                                                                                                 |\n| `published`   | 文章发布日期                                                                                                                                                                                                 |\n| `description` | 文章简短描述，将在博客首页展示                                                                                                                                                                                 |\n| `image`       | 文章封面图片路径<br/>1. 以 `http://` 或 `https://` 开头：使用网络图片<br/>2. 以 `/` 开头：引用 `public` 目录下的本地图片<br/>3. 无上述前缀：引用与当前 Markdown 文件同级目录的图片                         |\n| `tags`        | 文章标签                                                                                                                                                                                                 |\n| `category`    | 文章分类                                                                                                                                                                                                 |\n| `draft`       | 文章草稿标识，设为 true 时该文章将不会在博客中展示                                                                                                                                                             |",
+      "excerpt": "| 配置项 | 说明 | |---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------| | title | 文章标题 | | published | 文章发布日期 | | description | 文章简短描述，将在博客首页展示 | | image | 文章封面图…",
+      "id": "文章前置元数据说明"
+    },
+    {
+      "level": 2,
+      "heading": "文章文件的存放位置",
+      "content": "文章文件需存放至 `src/content/posts/` 目录下。你也可创建子目录，更规范地管理文章及相关资源文件。\n\n```\nsrc/content/posts/\n├── post-1.md\n└── post-2/\n    ├── cover.png\n    └── index.md\n```",
+      "excerpt": "文章文件需存放至 src/content/posts/ 目录下。你也可创建子目录，更规范地管理文章及相关资源文件。",
+      "id": "文章文件的存放位置"
+    },
+    {
+      "level": 3,
+      "heading": "推荐文章分类",
+      "content": "分类用于对文章做**大维度归类**常用分类如下：\n- 技术\n- 分享\n- 日常\n- 学习",
+      "excerpt": "分类用于对文章做大维度归类常用分类如下： 技术 分享 日常 学习",
+      "id": "推荐文章分类"
+    },
+    {
+      "level": 3,
+      "heading": "推荐文章标签",
+      "content": "标签用于对文章做**精细化标注**常用标签如下：\n\n#技术 #代码 #网络服务 #生活 #学习 #思考 #分享\n#教程 #工具 #效率 #成长 #读书 #日常",
+      "excerpt": "标签用于对文章做精细化标注常用标签如下： #技术 #代码 #网络服务 #生活 #学习 #思考 #分享 #教程 #工具 #效率 #成长 #读书 #日常",
+      "id": "推荐文章标签"
+    },
+    {
+      "level": 3,
+      "heading": "配置示例",
+      "content": "配置参考：\n```yaml\n---\ntitle: Astro博客搭建全流程教程\npublished: 2024-01-15\ndescription: 从零开始搭建基于Astro框架的Fuwari博客，包含配置、部署与优化技巧\nimage: ./astro-cover.png\ntags: [技术, 代码, 教程, 工具, 效率]\ncategory: 技术\ndraft: false\n---\n```",
+      "excerpt": "配置参考：",
+      "id": "配置示例"
+    },
+    {
+      "level": 2,
+      "heading": "Mizuki",
+      "content": "置顶文章功能\npinned 字段允许您将重要文章置顶到博客列表的顶部。置顶文章将始终显示在普通文章之前，无论其发布日期如何。\n\n使用方法：\n\n```\npinned: true  # 将此文章置顶\npinned: false # 普通文章（默认）\n```\n排序规则：\n\n置顶文章优先显示，按发布日期排序（最新在前）\n普通文章随后显示，按发布日期排序（最新在前）\n文章级评论控制\ncomment 字段允许您单独控制每篇文章评论区的开启与关闭。\n\n使用方法：\n\n```\ncomment: true  # 启用评论（默认）\ncomment: false # 禁用评论\n```\n\n特色页面配置\n\n追番页面： 在 `src/pages/anime.astro` 中编辑动画列表\n\n友链页面： 在 `src/content/spec/friends.md` 中编辑朋友数据\n\n日记页面： 在 `src/pages/diary.astro` 中编辑动态\n\n关于页面： 在 `src/content/spec/about.md` 中编辑内容",
+      "excerpt": "置顶文章功能 pinned 字段允许您将重要文章置顶到博客列表的顶部。置顶文章将始终显示在普通文章之前，无论其发布日期如何。 使用方法： 排序规则： 置顶文章优先显示，按发布日期排序（最新在前） 普通文章随后显示，按发布日期排序（最新在前） 文章级评论控制 comment 字段允许您单独控制每篇文章评论区的开启与关闭。 使用方法： 特色页面配置 追番页面： 在 src/pages/anime.astro 中编辑动画列表 友链页面： 在 src/content/spec/friends.md 中编辑朋友数据 日记页面： 在 src/pages/diary.astro 中编辑动态 关于页面： 在 src/content/spec/ab…",
+      "id": "mizuki"
+    }
+  ]
+}
